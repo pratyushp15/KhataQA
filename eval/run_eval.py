@@ -31,6 +31,7 @@ from khataqa.engine import Tools, norm, route_rules  # noqa: E402
 from khataqa.index import SOURCES, Index  # noqa: E402
 
 TOL = 1.0
+NAME_FIELDS = {"vendor_name", "buyer_name"}
 
 
 def same(pred, gold, kind) -> bool:
@@ -57,7 +58,11 @@ def field_accuracy(folder: Path):
                 continue  # unreadable by design
             totals[f] += 1
             kind = "number" if f in {"taxable_value", "cgst", "sgst", "igst", "total"} else "string"
-            hits[f] += same(rec.get(f), gt[f], kind)
+            pred, gold = rec.get(f), gt[f]
+            if f in NAME_FIELDS and pred:
+                # The page prints "Name, City"; the ground truth stores the name only.
+                pred = str(pred).split(",")[0]
+            hits[f] += same(pred, gold, kind)
     return {f: hits[f] / totals[f] for f in FIELDS if totals[f]}
 
 

@@ -62,16 +62,37 @@ python -m khataqa.read_patram --backend vllm --url http://localhost:8000   # a r
 
 ## Results
 
-| System | Accuracy | Wrong answers | Abstained (answerable) | Correct refusals | Citation match |
-|---|---|---|---|---|---|
-| Patram 1.5 + checks | _fill in_ | _fill in_ | _fill in_ | _fill in_ | _fill in_ |
-| Tesseract + regex (baseline) | 48.1% | 9.6% | 45.8% | 100% | 71.4% |
+52 questions over 40 synthetic invoices. Patram 1.5 was run in **4-bit** on a free Google Colab T4 GPU (full precision did not fit), so these are a lower bound for the full model.
 
-Baseline measured with Tesseract 5.3.4. Run `python eval/run_eval.py --json results.json` for per-question detail, per-type scores and per-field reading accuracy.
+| System | Accuracy | Wrong answers | Abstained (answerable) | Correct refusals | Citation match | Seconds per page |
+|---|---|---|---|---|---|---|
+| **Patram 1.5 (4-bit) + checks** | **96.2%** | **3.8%** | 0.0% | 100% | 100% | 44.1 |
+| Tesseract + regex (baseline) | 48.1% | 9.6% | 45.8% | 100% | 71.4% | 0.6 |
+
+Correct answers by question type:
+
+| Type | Patram | Baseline |
+|---|---|---|
+| Invoice total | 8/8 | 4/8 |
+| GST paid to a vendor in a month | 6/7 | 0/7 |
+| Spend with a vendor in a month | 6/6 | 1/6 |
+| Spend by HSN code | 6/6 | 2/6 |
+| Largest invoice in a month | 3/3 | 0/3 |
+| Which invoices include an item | 7/7 | 4/7 |
+| Invoice date | 4/4 | 3/4 |
+| Vendor GSTIN | 4/5 | 5/5 |
+| Invoice count per vendor | 5/5 | 5/5 |
+| Vendors charging IGST | 1/1 | 1/1 |
+
+Patram read every money field correctly on all 40 pages (100% for taxable value, CGST, SGST, IGST and every readable total), against 51% to 98% for the baseline. Its weakest field was the GSTIN (82.5%), a 15-character code where a single wrong character fails. The baseline mostly abstains rather than errs: its totals often fail the arithmetic checks, which shows the checks doing their job, but it can then answer only half the questions.
+
+Speed is the trade-off: about 44 seconds per page in 4-bit on a T4, two prompts per page, against half a second for Tesseract. That is fine for a shop's monthly batch of bills, not for real-time use.
+
+Run `python eval/run_eval.py --json results.json` for per-question detail.
 
 ## Where it fails
 
-_Fill in after the Patram run: two or three examples from `results.json`._
+_To be filled in from results.json: the 2 wrong answers and the GSTIN misreads._
 
 ## Tests
 
