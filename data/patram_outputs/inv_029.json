@@ -1,0 +1,45 @@
+{
+  "doc_id": "inv_029",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"LW/26-27/137\",\n  \"invoice_date\": \"2026-10-25\",\n  \"vendor_name\": \"LAKSHMI WHOLESALE MART\",\n  \"vendor_gstin\": \"29BLWPL7710C2Z1\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 16734.0,\n  \"cgst\": 418.35,\n  \"sgst\": 418.35,\n  \"igst\": 0,\n  \"total\": 17570.7,\n  \"items\": [\n    {\n      \"description\": \"Sona Masoori Rice 25kg\",\n      \"hsn\": \"1006\",\n      \"qty\": 4,\n      \"rate\": 1302.0,\n      \"amount\": 5208.0\n    },\n    {\n      \"description\": \"Sunflower Oil 15L Tin\",\n      \"hsn\": \"1512\",\n      \"qty\": 4,\n      \"rate\": 2142.0,\n      \"amount\": 8568.0\n    },\n    {\n      \"description\": \"Toor Dal 10kg\",\n      \"hsn\": \"0713\",\n      \"qty\": 2,\n      \"rate\": 1479.0,\n      \"amount\": 2958.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "LW/26-27/137",
+    "invoice_date": "2026-10-25",
+    "vendor_name": "LAKSHMI WHOLESALE MART",
+    "vendor_gstin": "29BLWPL7710C2Z1",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 16734.0,
+    "cgst": 418.35,
+    "sgst": 418.35,
+    "igst": 0.0,
+    "total": 17570.7,
+    "items": [
+      {
+        "description": "Sona Masoori Rice 25kg",
+        "hsn": "1006",
+        "qty": 4.0,
+        "rate": 1302.0,
+        "amount": 5208.0
+      },
+      {
+        "description": "Sunflower Oil 15L Tin",
+        "hsn": "1512",
+        "qty": 4.0,
+        "rate": 2142.0,
+        "amount": 8568.0
+      },
+      {
+        "description": "Toor Dal 10kg",
+        "hsn": "0713",
+        "qty": 2.0,
+        "rate": 1479.0,
+        "amount": 2958.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 26.69,
+    "transcribe": 23.78
+  }
+}

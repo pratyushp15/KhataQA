@@ -1,0 +1,38 @@
+{
+  "doc_id": "inv_017",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"TS/26-27/226\",\n  \"invoice_date\": \"2026-11-26\",\n  \"vendor_name\": \"TECHKART SYSTEMS\",\n  \"vendor_gstin\": \"27AATCT8812H3Z6\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 4846.0,\n  \"cgst\": 0,\n  \"sgst\": 0,\n  \"igst\": 581.52,\n  \"total\": 5427.52,\n  \"items\": [\n    {\n      \"description\": \"Printer Paper A4 Ream\",\n      \"hsn\": \"4802\",\n      \"qty\": 2,\n      \"rate\": 260.0,\n      \"amount\": 520.0\n    },\n    {\n      \"description\": \"LED Bulb 9W x 10\",\n      \"hsn\": \"8539\",\n      \"qty\": 6,\n      \"rate\": 721.0,\n      \"amount\": 4326.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "TS/26-27/226",
+    "invoice_date": "2026-11-26",
+    "vendor_name": "TECHKART SYSTEMS",
+    "vendor_gstin": "27AATCT8812H3Z6",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 4846.0,
+    "cgst": 0.0,
+    "sgst": 0.0,
+    "igst": 581.52,
+    "total": 5427.52,
+    "items": [
+      {
+        "description": "Printer Paper A4 Ream",
+        "hsn": "4802",
+        "qty": 2.0,
+        "rate": 260.0,
+        "amount": 520.0
+      },
+      {
+        "description": "LED Bulb 9W x 10",
+        "hsn": "8539",
+        "qty": 6.0,
+        "rate": 721.0,
+        "amount": 4326.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 21.98,
+    "transcribe": 20.43
+  }
+}

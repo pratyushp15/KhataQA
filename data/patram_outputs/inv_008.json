@@ -1,0 +1,45 @@
+{
+  "doc_id": "inv_008",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "{\n  \"invoice_no\": \"ST/26-27/370\",\n  \"invoice_date\": \"2026-12-21\",\n  \"vendor_name\": \"SHARMA TRADERS\",\n  \"vendor_gstin\": \"29AFKPS4821Q2Z4\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 32799.0,\n  \"cgst\": 819.98,\n  \"sgst\": 819.97,\n  \"igst\": 0,\n  \"total\": 34438.95,\n  \"items\": [\n    {\n      \"description\": \"Sona Masoori Rice 25kg\",\n      \"hsn\": \"1006\",\n      \"qty\": 9,\n      \"rate\": 1165.0,\n      \"amount\": 10485.0\n    },\n    {\n      \"description\": \"Assam Tea 1kg\",\n      \"hsn\": \"0902\",\n      \"qty\": 1,\n      \"rate\": 468.0,\n      \"amount\": 468.0\n    },\n    {\n      \"description\": \"Sugar 50kg\",\n      \"hsn\": \"1701\",\n      \"qty\": 11,\n      \"rate\": 1986.0,\n      \"amount\": 21846.0\n    }\n  ]\n}",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "ST/26-27/370",
+    "invoice_date": "2026-12-21",
+    "vendor_name": "SHARMA TRADERS",
+    "vendor_gstin": "29AFKPS4821Q2Z4",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 32799.0,
+    "cgst": 819.98,
+    "sgst": 819.97,
+    "igst": 0.0,
+    "total": 34438.95,
+    "items": [
+      {
+        "description": "Sona Masoori Rice 25kg",
+        "hsn": "1006",
+        "qty": 9.0,
+        "rate": 1165.0,
+        "amount": 10485.0
+      },
+      {
+        "description": "Assam Tea 1kg",
+        "hsn": "0902",
+        "qty": 1.0,
+        "rate": 468.0,
+        "amount": 468.0
+      },
+      {
+        "description": "Sugar 50kg",
+        "hsn": "1701",
+        "qty": 11.0,
+        "rate": 1986.0,
+        "amount": 21846.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 25.66,
+    "transcribe": 23.89
+  }
+}

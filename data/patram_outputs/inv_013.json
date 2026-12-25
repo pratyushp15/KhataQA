@@ -1,0 +1,52 @@
+{
+  "doc_id": "inv_013",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"TS/26-27/746\",\n  \"invoice_date\": \"2026-12-04\",\n  \"vendor_name\": \"TECHKART SYSTEMS\",\n  \"vendor_gstin\": \"27AATCT8812H3Z6\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 19018.0,\n  \"cgst\": 0,\n  \"sgst\": 0,\n  \"igst\": 3195.6,\n  \"total\": 22213.6,\n  \"items\": [\n    {\n      \"description\": \"Thermal Receipt Printer\",\n      \"hsn\": \"8443\",\n      \"qty\": 1,\n      \"rate\": 7130.0,\n      \"amount\": 7130.0\n    },\n    {\n      \"description\": \"Barcode Scanner\",\n      \"hsn\": \"8471\",\n      \"qty\": 3,\n      \"rate\": 2698.0,\n      \"amount\": 8094.0\n    },\n    {\n      \"description\": \"Printer Paper A4 Ream\",\n      \"hsn\": \"4802\",\n      \"qty\": 5,\n      \"rate\": 307.0,\n      \"amount\": 1535.0\n    },\n    {\n      \"description\": \"LED Bulb 9W x 10\",\n      \"hsn\": \"8539\",\n      \"qty\": 3,\n      \"rate\": 753.0,\n      \"amount\": 2259.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "TS/26-27/746",
+    "invoice_date": "2026-12-04",
+    "vendor_name": "TECHKART SYSTEMS",
+    "vendor_gstin": "27AATCT8812H3Z6",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 19018.0,
+    "cgst": 0.0,
+    "sgst": 0.0,
+    "igst": 3195.6,
+    "total": 22213.6,
+    "items": [
+      {
+        "description": "Thermal Receipt Printer",
+        "hsn": "8443",
+        "qty": 1.0,
+        "rate": 7130.0,
+        "amount": 7130.0
+      },
+      {
+        "description": "Barcode Scanner",
+        "hsn": "8471",
+        "qty": 3.0,
+        "rate": 2698.0,
+        "amount": 8094.0
+      },
+      {
+        "description": "Printer Paper A4 Ream",
+        "hsn": "4802",
+        "qty": 5.0,
+        "rate": 307.0,
+        "amount": 1535.0
+      },
+      {
+        "description": "LED Bulb 9W x 10",
+        "hsn": "8539",
+        "qty": 3.0,
+        "rate": 753.0,
+        "amount": 2259.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 29.46,
+    "transcribe": 24.99
+  }
+}

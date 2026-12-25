@@ -1,0 +1,45 @@
+{
+  "doc_id": "inv_034",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"KO/26-27/192\",\n  \"invoice_date\": \"2026-11-16\",\n  \"vendor_name\": \"KAVERI OILS AND FOODS\",\n  \"vendor_gstin\": \"29AAAKFK1209D1Z2\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 20247.0,\n  \"cgst\": 760.98,\n  \"sgst\": 760.97,\n  \"igst\": 0,\n  \"total\": 21768.95,\n  \"items\": [\n    {\n      \"description\": \"Sunflower Oil 15L Tin\",\n      \"hsn\": \"1512\",\n      \"qty\": 4,\n      \"rate\": 2274.0,\n      \"amount\": 9096.0\n    },\n    {\n      \"description\": \"Groundnut Oil 5L\",\n      \"hsn\": \"1508\",\n      \"qty\": 7,\n      \"rate\": 1033.0,\n      \"amount\": 7231.0\n    },\n    {\n      \"description\": \"Glucose Biscuits Carton\",\n      \"hsn\": \"1905\",\n      \"qty\": 7,\n      \"rate\": 560.0,\n      \"amount\": 3920.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "KO/26-27/192",
+    "invoice_date": "2026-11-16",
+    "vendor_name": "KAVERI OILS AND FOODS",
+    "vendor_gstin": "29AAAKFK1209D1Z2",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 20247.0,
+    "cgst": 760.98,
+    "sgst": 760.97,
+    "igst": 0.0,
+    "total": 21768.95,
+    "items": [
+      {
+        "description": "Sunflower Oil 15L Tin",
+        "hsn": "1512",
+        "qty": 4.0,
+        "rate": 2274.0,
+        "amount": 9096.0
+      },
+      {
+        "description": "Groundnut Oil 5L",
+        "hsn": "1508",
+        "qty": 7.0,
+        "rate": 1033.0,
+        "amount": 7231.0
+      },
+      {
+        "description": "Glucose Biscuits Carton",
+        "hsn": "1905",
+        "qty": 7.0,
+        "rate": 560.0,
+        "amount": 3920.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 26.34,
+    "transcribe": 24.5
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "doc_id": "inv_024",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"TS/26-27/263\",\n  \"invoice_date\": \"2026-10-02\",\n  \"vendor_name\": \"TECHKART SYSTEMS\",\n  \"vendor_gstin\": \"27AAATCT8812H3Z6\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 109498.0,\n  \"cgst\": 0,\n  \"sgst\": 0,\n  \"igst\": 19311.84,\n  \"total\": 128809.84,\n  \"items\": [\n    {\n      \"description\": \"Laptop 14 inch i5\",\n      \"hsn\": \"8471\",\n      \"qty\": 2,\n      \"rate\": 46608.0,\n      \"amount\": 93216.0\n    },\n    {\n      \"description\": \"LED Bulb 9W x 10\",\n      \"hsn\": \"8539\",\n      \"qty\": 10,\n      \"rate\": 663.0,\n      \"amount\": 6630.0\n    },\n    {\n      \"description\": \"Barcode Scanner\",\n      \"hsn\": \"8471\",\n      \"qty\": 4,\n      \"rate\": 2413.0,\n      \"amount\": 9652.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "TS/26-27/263",
+    "invoice_date": "2026-10-02",
+    "vendor_name": "TECHKART SYSTEMS",
+    "vendor_gstin": "27AAATCT8812H3Z6",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 109498.0,
+    "cgst": 0.0,
+    "sgst": 0.0,
+    "igst": 19311.84,
+    "total": 128809.84,
+    "items": [
+      {
+        "description": "Laptop 14 inch i5",
+        "hsn": "8471",
+        "qty": 2.0,
+        "rate": 46608.0,
+        "amount": 93216.0
+      },
+      {
+        "description": "LED Bulb 9W x 10",
+        "hsn": "8539",
+        "qty": 10.0,
+        "rate": 663.0,
+        "amount": 6630.0
+      },
+      {
+        "description": "Barcode Scanner",
+        "hsn": "8471",
+        "qty": 4.0,
+        "rate": 2413.0,
+        "amount": 9652.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 25.91,
+    "transcribe": 23.21
+  }
+}

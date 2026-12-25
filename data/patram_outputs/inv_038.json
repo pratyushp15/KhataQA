@@ -1,0 +1,31 @@
+{
+  "doc_id": "inv_038",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"GP/26-27/630\",\n  \"invoice_date\": \"2026-11-30\",\n  \"vendor_name\": \"GANESH PACKAGING CO\",\n  \"vendor_gstin\": \"33AAGFG9034L1ZB\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 972.0,\n  \"cgst\": 0,\n  \"sgst\": 0,\n  \"igst\": 116.64,\n  \"total\": 1088.64,\n  \"items\": [\n    {\n      \"description\": \"Printer Paper A4 Ream\",\n      \"hsn\": \"4802\",\n      \"qty\": 4,\n      \"rate\": 243.0,\n      \"amount\": 972.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "GP/26-27/630",
+    "invoice_date": "2026-11-30",
+    "vendor_name": "GANESH PACKAGING CO",
+    "vendor_gstin": "33AAGFG9034L1ZB",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 972.0,
+    "cgst": 0.0,
+    "sgst": 0.0,
+    "igst": 116.64,
+    "total": 1088.64,
+    "items": [
+      {
+        "description": "Printer Paper A4 Ream",
+        "hsn": "4802",
+        "qty": 4.0,
+        "rate": 243.0,
+        "amount": 972.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 18.03,
+    "transcribe": 18.37
+  }
+}

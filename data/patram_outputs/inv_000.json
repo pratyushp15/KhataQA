@@ -1,0 +1,52 @@
+{
+  "doc_id": "inv_000",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"NH/26-27/394\",\n  \"invoice_date\": \"2026-12-14\",\n  \"vendor_name\": \"NIRMAL HOME CARE\",\n  \"vendor_gstin\": \"29CNHPN3365K3Z1\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 30602.0,\n  \"cgst\": 2614.86,\n  \"sgst\": 2614.86,\n  \"igst\": 0,\n  \"total\": 35831.72,\n  \"items\": [\n    {\n      \"description\": \"Floor Cleaner 5L\",\n      \"hsn\": \"3808\",\n      \"qty\": 12,\n      \"rate\": 568.0,\n      \"amount\": 6816.0\n    },\n    {\n      \"description\": \"Toothpaste 150g x 24\",\n      \"hsn\": \"3306\",\n      \"qty\": 2,\n      \"rate\": 1930.0,\n      \"amount\": 3860.0\n    },\n    {\n      \"description\": \"Detergent Powder 1kg x 20\",\n      \"hsn\": \"3402\",\n      \"qty\": 9,\n      \"rate\": 1698.0,\n      \"amount\": 15282.0\n    },\n    {\n      \"description\": \"LED Bulb 9W x 10\",\n      \"hsn\": \"8539\",\n      \"qty\": 6,\n      \"rate\": 774.0,\n      \"amount\": 4644.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "NH/26-27/394",
+    "invoice_date": "2026-12-14",
+    "vendor_name": "NIRMAL HOME CARE",
+    "vendor_gstin": "29CNHPN3365K3Z1",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 30602.0,
+    "cgst": 2614.86,
+    "sgst": 2614.86,
+    "igst": 0.0,
+    "total": 35831.72,
+    "items": [
+      {
+        "description": "Floor Cleaner 5L",
+        "hsn": "3808",
+        "qty": 12.0,
+        "rate": 568.0,
+        "amount": 6816.0
+      },
+      {
+        "description": "Toothpaste 150g x 24",
+        "hsn": "3306",
+        "qty": 2.0,
+        "rate": 1930.0,
+        "amount": 3860.0
+      },
+      {
+        "description": "Detergent Powder 1kg x 20",
+        "hsn": "3402",
+        "qty": 9.0,
+        "rate": 1698.0,
+        "amount": 15282.0
+      },
+      {
+        "description": "LED Bulb 9W x 10",
+        "hsn": "8539",
+        "qty": 6.0,
+        "rate": 774.0,
+        "amount": 4644.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 31.93,
+    "transcribe": 23.42
+  }
+}

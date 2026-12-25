@@ -1,0 +1,31 @@
+{
+  "doc_id": "inv_025",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"LW/26-27/826\",\n  \"invoice_date\": \"2026-12-19\",\n  \"vendor_name\": \"LAKSHMI WHOLESALE MART\",\n  \"vendor_gstin\": \"29BLWPL7710C2Z1\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 4094.0,\n  \"cgst\": 102.35,\n  \"sgst\": 102.35,\n  \"igst\": 0,\n  \"total\": 4298.7,\n  \"items\": [\n    {\n      \"description\": \"Sugar 50kg\",\n      \"hsn\": \"1701\",\n      \"qty\": 2,\n      \"rate\": 2047.0,\n      \"amount\": 4094.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "LW/26-27/826",
+    "invoice_date": "2026-12-19",
+    "vendor_name": "LAKSHMI WHOLESALE MART",
+    "vendor_gstin": "29BLWPL7710C2Z1",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 4094.0,
+    "cgst": 102.35,
+    "sgst": 102.35,
+    "igst": 0.0,
+    "total": 4298.7,
+    "items": [
+      {
+        "description": "Sugar 50kg",
+        "hsn": "1701",
+        "qty": 2.0,
+        "rate": 2047.0,
+        "amount": 4094.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 18.68,
+    "transcribe": 19.02
+  }
+}

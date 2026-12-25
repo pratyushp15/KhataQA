@@ -1,0 +1,52 @@
+{
+  "doc_id": "inv_007",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"ST/26-27/236\",\n  \"invoice_date\": \"2026-05-12\",\n  \"vendor_name\": \"SHARMA TRADERS\",\n  \"vendor_gstin\": \"29AFKPS4821Q2Z4\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 52781.0,\n  \"cgst\": 1780.7,\n  \"sgst\": 1780.7,\n  \"igst\": 0,\n  \"total\": 56342.4,\n  \"items\": [\n    {\n      \"description\": \"Glucose Biscuits Carton\",\n      \"hsn\": \"1905\",\n      \"qty\": 11,\n      \"rate\": 645.0,\n      \"amount\": 7095.0\n    },\n    {\n      \"description\": \"Sugar 50kg\",\n      \"hsn\": \"1701\",\n      \"qty\": 12,\n      \"rate\": 2139.0,\n      \"amount\": 25668.0\n    },\n    {\n      \"description\": \"Toor Dal 10kg\",\n      \"hsn\": \"0713\",\n      \"qty\": 12,\n      \"rate\": 1475.0,\n      \"amount\": 17700.0\n    },\n    {\n      \"description\": \"Sona Masoori Rice 25kg\",\n      \"hsn\": \"1006\",\n      \"qty\": 2,\n      \"rate\": 1159.0,\n      \"amount\": 2318.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "ST/26-27/236",
+    "invoice_date": "2026-05-12",
+    "vendor_name": "SHARMA TRADERS",
+    "vendor_gstin": "29AFKPS4821Q2Z4",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 52781.0,
+    "cgst": 1780.7,
+    "sgst": 1780.7,
+    "igst": 0.0,
+    "total": 56342.4,
+    "items": [
+      {
+        "description": "Glucose Biscuits Carton",
+        "hsn": "1905",
+        "qty": 11.0,
+        "rate": 645.0,
+        "amount": 7095.0
+      },
+      {
+        "description": "Sugar 50kg",
+        "hsn": "1701",
+        "qty": 12.0,
+        "rate": 2139.0,
+        "amount": 25668.0
+      },
+      {
+        "description": "Toor Dal 10kg",
+        "hsn": "0713",
+        "qty": 12.0,
+        "rate": 1475.0,
+        "amount": 17700.0
+      },
+      {
+        "description": "Sona Masoori Rice 25kg",
+        "hsn": "1006",
+        "qty": 2.0,
+        "rate": 1159.0,
+        "amount": 2318.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 29.93,
+    "transcribe": 26.82
+  }
+}

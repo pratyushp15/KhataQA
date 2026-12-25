@@ -1,0 +1,38 @@
+{
+  "doc_id": "inv_026",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"NH/26-27/651\",\n  \"invoice_date\": \"2026-11-27\",\n  \"vendor_name\": \"NIRMAL HOME CARE\",\n  \"vendor_gstin\": \"29CNHPN3365K3Z1\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 30722.0,\n  \"cgst\": 2764.98,\n  \"sgst\": 2764.98,\n  \"igst\": 0,\n  \"total\": 36251.96,\n  \"items\": [\n    {\n      \"description\": \"Toothpaste 150g x 24\",\n      \"hsn\": \"3306\",\n      \"qty\": 7,\n      \"rate\": 1884.0,\n      \"amount\": 13188.0\n    },\n    {\n      \"description\": \"Detergent Powder 1kg x 20\",\n      \"hsn\": \"3402\",\n      \"qty\": 11,\n      \"rate\": 1594.0,\n      \"amount\": 17534.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "NH/26-27/651",
+    "invoice_date": "2026-11-27",
+    "vendor_name": "NIRMAL HOME CARE",
+    "vendor_gstin": "29CNHPN3365K3Z1",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 30722.0,
+    "cgst": 2764.98,
+    "sgst": 2764.98,
+    "igst": 0.0,
+    "total": 36251.96,
+    "items": [
+      {
+        "description": "Toothpaste 150g x 24",
+        "hsn": "3306",
+        "qty": 7.0,
+        "rate": 1884.0,
+        "amount": 13188.0
+      },
+      {
+        "description": "Detergent Powder 1kg x 20",
+        "hsn": "3402",
+        "qty": 11.0,
+        "rate": 1594.0,
+        "amount": 17534.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 22.64,
+    "transcribe": 21.82
+  }
+}

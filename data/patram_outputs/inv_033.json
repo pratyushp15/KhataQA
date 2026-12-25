@@ -1,0 +1,59 @@
+{
+  "doc_id": "inv_033",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"TS/26-27/118\",\n  \"invoice_date\": \"2026-11-20\",\n  \"vendor_name\": \"TECHKART SYSTEMS\",\n  \"vendor_gstin\": \"27AATCT8812H3Z6\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 168821.0,\n  \"cgst\": 0,\n  \"sgst\": 0,\n  \"igst\": 30042.48,\n  \"total\": 198863.48,\n  \"items\": [\n    {\n      \"description\": \"Laptop 14 inch i5\",\n      \"hsn\": \"8471\",\n      \"qty\": 3,\n      \"rate\": 44712.0,\n      \"amount\": 134136.0\n    },\n    {\n      \"description\": \"Printer Paper A4 Ream\",\n      \"hsn\": \"4802\",\n      \"qty\": 5,\n      \"rate\": 287.0,\n      \"amount\": 1435.0\n    },\n    {\n      \"description\": \"Thermal Receipt Printer\",\n      \"hsn\": \"8443\",\n      \"qty\": 2,\n      \"rate\": 7725.0,\n      \"amount\": 15450.0\n    },\n    {\n      \"description\": \"Barcode Scanner\",\n      \"hsn\": \"8471\",\n      \"qty\": 5,\n      \"rate\": 2696.0,\n      \"amount\": 13480.0\n    },\n    {\n      \"description\": \"LED Bulb 9W x 10\",\n      \"hsn\": \"8539\",\n      \"qty\": 6,\n      \"rate\": 720.0,\n      \"amount\": 4320.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "TS/26-27/118",
+    "invoice_date": "2026-11-20",
+    "vendor_name": "TECHKART SYSTEMS",
+    "vendor_gstin": "27AATCT8812H3Z6",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 168821.0,
+    "cgst": 0.0,
+    "sgst": 0.0,
+    "igst": 30042.48,
+    "total": 198863.48,
+    "items": [
+      {
+        "description": "Laptop 14 inch i5",
+        "hsn": "8471",
+        "qty": 3.0,
+        "rate": 44712.0,
+        "amount": 134136.0
+      },
+      {
+        "description": "Printer Paper A4 Ream",
+        "hsn": "4802",
+        "qty": 5.0,
+        "rate": 287.0,
+        "amount": 1435.0
+      },
+      {
+        "description": "Thermal Receipt Printer",
+        "hsn": "8443",
+        "qty": 2.0,
+        "rate": 7725.0,
+        "amount": 15450.0
+      },
+      {
+        "description": "Barcode Scanner",
+        "hsn": "8471",
+        "qty": 5.0,
+        "rate": 2696.0,
+        "amount": 13480.0
+      },
+      {
+        "description": "LED Bulb 9W x 10",
+        "hsn": "8539",
+        "qty": 6.0,
+        "rate": 720.0,
+        "amount": 4320.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 33.27,
+    "transcribe": 27.42
+  }
+}

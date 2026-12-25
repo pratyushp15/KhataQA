@@ -1,0 +1,45 @@
+{
+  "doc_id": "inv_032",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"LW/26-27/914\",\n  \"invoice_date\": \"2026-12-26\",\n  \"vendor_name\": \"LAKSHMI WHOLESALE MART\",\n  \"vendor_gstin\": \"29BLWPL7710C2Z1\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 10384.0,\n  \"cgst\": 259.6,\n  \"sgst\": 259.6,\n  \"igst\": 0,\n  \"total\": 10903.2,\n  \"items\": [\n    {\n      \"description\": \"Sugar 50kg\",\n      \"hsn\": \"1701\",\n      \"qty\": 2,\n      \"rate\": 1971.0,\n      \"amount\": 3942.0\n    },\n    {\n      \"description\": \"Assam Tea 1kg\",\n      \"hsn\": \"0902\",\n      \"qty\": 8,\n      \"rate\": 457.0,\n      \"amount\": 3656.0\n    },\n    {\n      \"description\": \"Toor Dal 10kg\",\n      \"hsn\": \"0713\",\n      \"qty\": 2,\n      \"rate\": 1393.0,\n      \"amount\": 2786.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "LW/26-27/914",
+    "invoice_date": "2026-12-26",
+    "vendor_name": "LAKSHMI WHOLESALE MART",
+    "vendor_gstin": "29BLWPL7710C2Z1",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 10384.0,
+    "cgst": 259.6,
+    "sgst": 259.6,
+    "igst": 0.0,
+    "total": 10903.2,
+    "items": [
+      {
+        "description": "Sugar 50kg",
+        "hsn": "1701",
+        "qty": 2.0,
+        "rate": 1971.0,
+        "amount": 3942.0
+      },
+      {
+        "description": "Assam Tea 1kg",
+        "hsn": "0902",
+        "qty": 8.0,
+        "rate": 457.0,
+        "amount": 3656.0
+      },
+      {
+        "description": "Toor Dal 10kg",
+        "hsn": "0713",
+        "qty": 2.0,
+        "rate": 1393.0,
+        "amount": 2786.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 26.07,
+    "transcribe": 23.13
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "doc_id": "inv_018",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"KO/26-27/416\",\n  \"invoice_date\": \"2026-11-12\",\n  \"vendor_name\": \"KAVERI OILS AND FOODS\",\n  \"vendor_gstin\": \"29AAKFK1209D1Z2\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 6066.0,\n  \"cgst\": 151.65,\n  \"sgst\": 151.65,\n  \"igst\": 0,\n  \"total\": 6369.3,\n  \"items\": [\n    {\n      \"description\": \"Groundnut Oil 5L\",\n      \"hsn\": \"1508\",\n      \"qty\": 6,\n      \"rate\": 1011.0,\n      \"amount\": 6066.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "KO/26-27/416",
+    "invoice_date": "2026-11-12",
+    "vendor_name": "KAVERI OILS AND FOODS",
+    "vendor_gstin": "29AAKFK1209D1Z2",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 6066.0,
+    "cgst": 151.65,
+    "sgst": 151.65,
+    "igst": 0.0,
+    "total": 6369.3,
+    "items": [
+      {
+        "description": "Groundnut Oil 5L",
+        "hsn": "1508",
+        "qty": 6.0,
+        "rate": 1011.0,
+        "amount": 6066.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 18.69,
+    "transcribe": 20.02
+  }
+}

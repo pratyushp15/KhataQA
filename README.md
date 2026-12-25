@@ -13,7 +13,7 @@ invoice images ──► Patram 1.5 ──► fields (JSON) ──► arithmetic
 ```
 
 1. **Read.** Patram 1.5 is asked twice per page: once for a fixed JSON schema (vendor, GSTIN, date, line items, HSN, taxable value, CGST, SGST, IGST, total, with `null` for anything unreadable) and once for a Markdown transcript.
-2. **Check.** Each record is validated: `taxable + taxes = total`, `sum(line items) = taxable`, `CGST = SGST`. A field that fails is marked suspect. If the line items confirm the taxable value, only the total is blamed.
+2. **Check.** Each record is validated: `taxable + taxes = total`, `sum(line items) = taxable`, `CGST = SGST`. A field that fails is marked suspect. If the line items confirm the taxable value, only the total is blamed. Dates and GSTINs, which arithmetic can't verify, are cross-checked against Patram's own transcript of the page (dates parsed day-first; GSTINs must match the 15-character format).
 3. **Index.** Fields go into SQLite. Transcripts go into a BM25 index for item and free-text search.
 4. **Answer.** A LangGraph agent routes each question to a tool (invoice lookup, vendor totals, counts, item search, HSN spend, largest invoice, IGST vendors). Known question shapes are routed by rules; anything else goes to an open LLM (Llama 3.3 via Groq, or any OpenAI-compatible server) that picks the tool. Tools abstain when a value they need is unreadable or suspect.
 
@@ -62,37 +62,57 @@ python -m khataqa.read_patram --backend vllm --url http://localhost:8000   # a r
 
 ## Results
 
-52 questions over 40 synthetic invoices. Patram 1.5 was run in **4-bit** on a free Google Colab T4 GPU (full precision did not fit), so these are a lower bound for the full model.
+52 questions over 40 synthetic invoices. Patram 1.5 was run in **4-bit** on a free Google Colab T4 GPU (full precision did not fit), so these are a lower bound for the full model. Patram's raw outputs for every page are in `data/patram_outputs/`, so `python eval/run_eval.py` reproduces this table on any laptop.
 
 | System | Accuracy | Wrong answers | Abstained (answerable) | Correct refusals | Citation match | Seconds per page |
 |---|---|---|---|---|---|---|
-| **Patram 1.5 (4-bit) + checks** | **96.2%** | **3.8%** | 0.0% | 100% | 100% | 44.1 |
+| **Patram 1.5 (4-bit) + checks + transcript cross-check** | **100%** | **0%** | 0% | 100% | 97.9% | 44.1 |
+| Patram 1.5 (4-bit) + checks, first run | 96.2% | 3.8% | 0% | 100% | 100% | 44.1 |
 | Tesseract + regex (baseline) | 48.1% | 9.6% | 45.8% | 100% | 71.4% | 0.6 |
 
-Correct answers by question type:
+**Be aware:** the transcript cross-check (see "Where it fails") was added after studying the two wrong answers of the first run, on this same question set. Both fixes are general rules for Indian invoices (dates are day-first; a GSTIN has a fixed 15-character format), and the question set was not changed, but the 100% row has not yet been confirmed on unseen invoices. The first-run row is the clean result.
+
+Correct answers by question type (first run in brackets where it differs):
 
 | Type | Patram | Baseline |
 |---|---|---|
 | Invoice total | 8/8 | 4/8 |
-| GST paid to a vendor in a month | 6/7 | 0/7 |
+| GST paid to a vendor in a month | 7/7 (6/7) | 0/7 |
 | Spend with a vendor in a month | 6/6 | 1/6 |
 | Spend by HSN code | 6/6 | 2/6 |
 | Largest invoice in a month | 3/3 | 0/3 |
 | Which invoices include an item | 7/7 | 4/7 |
 | Invoice date | 4/4 | 3/4 |
-| Vendor GSTIN | 4/5 | 5/5 |
+| Vendor GSTIN | 5/5 (4/5) | 5/5 |
 | Invoice count per vendor | 5/5 | 5/5 |
 | Vendors charging IGST | 1/1 | 1/1 |
 
-Patram read every money field correctly on all 40 pages (100% for taxable value, CGST, SGST, IGST and every readable total), against 51% to 98% for the baseline. Its weakest field was the GSTIN (82.5%), a 15-character code where a single wrong character fails. The baseline mostly abstains rather than errs: its totals often fail the arithmetic checks, which shows the checks doing their job, but it can then answer only half the questions.
+Raw field reading accuracy, before any cross-check:
 
-Speed is the trade-off: about 44 seconds per page in 4-bit on a T4, two prompts per page, against half a second for Tesseract. That is fine for a shop's monthly batch of bills, not for real-time use.
+| Field | Patram | Baseline |
+|---|---|---|
+| Invoice number | 100% | 90.0% |
+| Invoice date | 95.0% | 92.5% |
+| Vendor name | 100% | 87.5% |
+| Vendor GSTIN | 82.5% | 77.5% |
+| Buyer name | 100% | 80.0% |
+| Taxable value, CGST, SGST, IGST | 100% | 90.0% to 97.5% |
+| Grand total (readable ones) | 100% | 51.4% |
 
-Run `python eval/run_eval.py --json results.json` for per-question detail.
+Patram read every amount on every page correctly, including rotated, blurred, low-resolution and phone-photo pages, and refused all three stained totals. The baseline mostly abstains rather than errs: its totals often fail the arithmetic checks, so it can answer only about half the questions.
+
+Speed is the trade-off: about 44 seconds per page in 4-bit on a T4 (two prompts per page), against half a second for Tesseract. That suits a shop's monthly batch of bills, not real-time use.
 
 ## Where it fails
 
-_To be filled in from results.json: the 2 wrong answers and the GSTIN misreads._
+Both wrong answers in the first run came from fields that the arithmetic checks cannot verify.
+
+1. **Day and month swapped.** Invoices from one layout print dates as `05/12/2026` (5 December). Patram's transcript copied the date correctly, but when asked to convert it to `YYYY-MM-DD` it read it month-first and returned `2026-05-12`. This happened on 2 of 40 invoices, both with a day of 12 or less. One of them was a December invoice from Sharma Traders, which dropped out of "How much GST did we pay to Sharma Traders in December?" and gave Rs 4,054.15 instead of Rs 7,615.55, a silent error.
+   *Fix:* parse the printed date from Patram's own transcript, day first, and let it win when the two disagree.
+2. **GSTIN characters dropped or doubled.** 7 of 40 GSTINs came back with one character missing (`29BVJP6643R2ZD`) or a letter doubled (`27AAATCT…`). For Vijay Furniture Works the same misread appeared on 4 of its 5 invoices, so a majority vote across invoices chose the wrong GSTIN.
+   *Fix:* a GSTIN must be 15 characters in the official format. An invalid one is replaced by the transcript's copy if that is valid, otherwise treated as unreadable. Two misreads were repaired from the transcript and five became "unreadable". For Vijay Furniture Works, the answer now comes from the one invoice whose GSTIN was read correctly.
+
+Still open: the cross-check repairs only what the transcript gets right. Vijay's GSTIN is wrong in both of Patram's reads on four invoices, so with no clean copy the system would abstain.
 
 ## Tests
 
@@ -104,6 +124,7 @@ python tests/test_pipeline.py     # plumbing test with simulated reader output (
 
 - Hindi and mixed-language bills once Patram supports them.
 - More document types: e-way bills, credit notes, bank statements (synthetic).
+- Confirm the cross-check on a fresh, unseen batch of invoices.
 - Let the agent combine tools for multi-step questions.
 
 ## Licence

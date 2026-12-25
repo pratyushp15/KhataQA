@@ -20,7 +20,34 @@ import sqlite3
 from collections import Counter
 from pathlib import Path
 
-from .common import GROUND_TRUTH, OCR_OUT, PATRAM_OUT, normalise_record, read_json
+from .common import GROUND_TRUTH, OCR_OUT, PATRAM_OUT, normalise_record, read_json, to_iso_date
+
+GSTIN_FORMAT = re.compile(r"^\d{2}[A-Z]{5}\d{4}[A-Z][0-9A-Z]Z[0-9A-Z]$")
+DATE_LINE = re.compile(r"(?:Invoice\s*Date|Dated|Date)[:.]?\s*([0-9]{1,2}[/ .-][A-Za-z0-9]{2,3}[/ .-][0-9]{4})", re.I)
+GSTIN_LINE = re.compile(r"GSTIN[:.]?\s*([0-9A-Z]{13,17})")
+
+
+def reconcile(rec: dict, text: str) -> list[str]:
+    """Cross-check the JSON read against the page transcript. Returns notes on what changed.
+
+    Dates: Indian invoices print DD/MM/YYYY. If the model's ISO date differs from the
+    printed date parsed day-first, the printed text wins.
+    GSTIN: must be 15 characters in the GSTIN format. If the JSON value fails and the
+    transcript has a valid one, use it; if neither is valid, the GSTIN is unreadable.
+    """
+    notes = []
+    m = DATE_LINE.search(text or "")
+    printed = to_iso_date(m.group(1)) if m else None
+    if printed and rec.get("invoice_date") != printed:
+        notes.append(f"date {rec.get('invoice_date')} -> {printed} (printed text, day first)")
+        rec["invoice_date"] = printed
+    g = (rec.get("vendor_gstin") or "").replace(" ", "").upper()
+    if not GSTIN_FORMAT.match(g):
+        m = GSTIN_LINE.search((text or "").replace(" ", ""))
+        alt = m.group(1) if m and GSTIN_FORMAT.match(m.group(1)) else None
+        notes.append(f"gstin {g or None} invalid -> {alt}")
+        rec["vendor_gstin"] = alt
+    return notes
 
 SOURCES = {"patram": PATRAM_OUT, "ocr": OCR_OUT, "truth": GROUND_TRUTH}
 MONEY = ["taxable_value", "cgst", "sgst", "igst", "total"]
@@ -98,6 +125,7 @@ class Index:
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
         texts = {}
+        self.notes: dict[str, list[str]] = {}
         for path in sorted(folder.glob("*.json")):
             data = read_json(path)
             if source == "truth":
@@ -113,6 +141,10 @@ class Index:
                 parsed_ok = bool(data.get("parsed_ok"))
                 md = path.with_suffix(".md")
                 texts[doc_id] = md.read_text(encoding="utf-8") if md.exists() else ""
+            if source != "truth":
+                notes = reconcile(rec, texts.get(doc_id, ""))
+                if notes:
+                    self.notes[doc_id] = notes
             suspect = validate(rec) if source != "truth" else set()
             self.db.execute(
                 "INSERT INTO invoices VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",

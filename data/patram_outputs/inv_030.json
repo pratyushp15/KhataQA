@@ -1,0 +1,45 @@
+{
+  "doc_id": "inv_030",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"VF/26-27/208\",\n  \"invoice_date\": \"2026-12-16\",\n  \"vendor_name\": \"VIJAY FURNITURE WORKS\",\n  \"vendor_gstin\": \"29BVJP6643R2ZD\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 55878.0,\n  \"cgst\": 5029.02,\n  \"sgst\": 5029.02,\n  \"igst\": 0,\n  \"total\": 65936.04,\n  \"items\": [\n    {\n      \"description\": \"Steel Almirah\",\n      \"hsn\": \"9403\",\n      \"qty\": 3,\n      \"rate\": 11139.0,\n      \"amount\": 33417.0\n    },\n    {\n      \"description\": \"Billing Counter Table\",\n      \"hsn\": \"9403\",\n      \"qty\": 2,\n      \"rate\": 7485.0,\n      \"amount\": 14970.0\n    },\n    {\n      \"description\": \"Plastic Chair\",\n      \"hsn\": \"9401\",\n      \"qty\": 11,\n      \"rate\": 681.0,\n      \"amount\": 7491.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "VF/26-27/208",
+    "invoice_date": "2026-12-16",
+    "vendor_name": "VIJAY FURNITURE WORKS",
+    "vendor_gstin": "29BVJP6643R2ZD",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 55878.0,
+    "cgst": 5029.02,
+    "sgst": 5029.02,
+    "igst": 0.0,
+    "total": 65936.04,
+    "items": [
+      {
+        "description": "Steel Almirah",
+        "hsn": "9403",
+        "qty": 3.0,
+        "rate": 11139.0,
+        "amount": 33417.0
+      },
+      {
+        "description": "Billing Counter Table",
+        "hsn": "9403",
+        "qty": 2.0,
+        "rate": 7485.0,
+        "amount": 14970.0
+      },
+      {
+        "description": "Plastic Chair",
+        "hsn": "9401",
+        "qty": 11.0,
+        "rate": 681.0,
+        "amount": 7491.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 25.73,
+    "transcribe": 22.7
+  }
+}

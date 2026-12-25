@@ -1,0 +1,59 @@
+{
+  "doc_id": "inv_031",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"LW/26-27/938\",\n  \"invoice_date\": \"2026-12-21\",\n  \"vendor_name\": \"LAKSHMI WHOLESALE MART\",\n  \"vendor_gstin\": \"29BLWPL7710C2Z1\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 41442.0,\n  \"cgst\": 1270.44,\n  \"sgst\": 1270.44,\n  \"igst\": 0,\n  \"total\": 43982.88,\n  \"items\": [\n    {\n      \"description\": \"Glucose Biscuits Carton\",\n      \"hsn\": \"1905\",\n      \"qty\": 6,\n      \"rate\": 601.0,\n      \"amount\": 3606.0\n    },\n    {\n      \"description\": \"Assam Tea 1kg\",\n      \"hsn\": \"0902\",\n      \"qty\": 1,\n      \"rate\": 409.0,\n      \"amount\": 409.0\n    },\n    {\n      \"description\": \"Toor Dal 10kg\",\n      \"hsn\": \"0713\",\n      \"qty\": 5,\n      \"rate\": 1263.0,\n      \"amount\": 6315.0\n    },\n    {\n      \"description\": \"Sugar 50kg\",\n      \"hsn\": \"1701\",\n      \"qty\": 12,\n      \"rate\": 2128.0,\n      \"amount\": 25536.0\n    },\n    {\n      \"description\": \"Sona Masoori Rice 25kg\",\n      \"hsn\": \"1006\",\n      \"qty\": 4,\n      \"rate\": 1394.0,\n      \"amount\": 5576.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "LW/26-27/938",
+    "invoice_date": "2026-12-21",
+    "vendor_name": "LAKSHMI WHOLESALE MART",
+    "vendor_gstin": "29BLWPL7710C2Z1",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 41442.0,
+    "cgst": 1270.44,
+    "sgst": 1270.44,
+    "igst": 0.0,
+    "total": 43982.88,
+    "items": [
+      {
+        "description": "Glucose Biscuits Carton",
+        "hsn": "1905",
+        "qty": 6.0,
+        "rate": 601.0,
+        "amount": 3606.0
+      },
+      {
+        "description": "Assam Tea 1kg",
+        "hsn": "0902",
+        "qty": 1.0,
+        "rate": 409.0,
+        "amount": 409.0
+      },
+      {
+        "description": "Toor Dal 10kg",
+        "hsn": "0713",
+        "qty": 5.0,
+        "rate": 1263.0,
+        "amount": 6315.0
+      },
+      {
+        "description": "Sugar 50kg",
+        "hsn": "1701",
+        "qty": 12.0,
+        "rate": 2128.0,
+        "amount": 25536.0
+      },
+      {
+        "description": "Sona Masoori Rice 25kg",
+        "hsn": "1006",
+        "qty": 4.0,
+        "rate": 1394.0,
+        "amount": 5576.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 33.96,
+    "transcribe": 27.38
+  }
+}

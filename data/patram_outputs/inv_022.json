@@ -1,0 +1,31 @@
+{
+  "doc_id": "inv_022",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"NH/26-27/209\",\n  \"invoice_date\": \"2026-11-08\",\n  \"vendor_name\": \"NIRMAL HOME CARE\",\n  \"vendor_gstin\": \"29CNHPN3365K3Z1\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 1830.0,\n  \"cgst\": 164.7,\n  \"sgst\": 164.7,\n  \"igst\": 0,\n  \"total\": 2159.4,\n  \"items\": [\n    {\n      \"description\": \"Detergent Powder 1kg x 20\",\n      \"hsn\": \"3402\",\n      \"qty\": 1,\n      \"rate\": 1830.0,\n      \"amount\": 1830.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "NH/26-27/209",
+    "invoice_date": "2026-11-08",
+    "vendor_name": "NIRMAL HOME CARE",
+    "vendor_gstin": "29CNHPN3365K3Z1",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 1830.0,
+    "cgst": 164.7,
+    "sgst": 164.7,
+    "igst": 0.0,
+    "total": 2159.4,
+    "items": [
+      {
+        "description": "Detergent Powder 1kg x 20",
+        "hsn": "3402",
+        "qty": 1.0,
+        "rate": 1830.0,
+        "amount": 1830.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 18.79,
+    "transcribe": 19.36
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "doc_id": "inv_039",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"GP/26-27/297\",\n  \"invoice_date\": \"2026-10-21\",\n  \"vendor_name\": \"GANESH PACKAGING CO\",\n  \"vendor_gstin\": \"33AAGFG9034L1ZB\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 20610.0,\n  \"cgst\": 0,\n  \"sgst\": 0,\n  \"igst\": 2532.6,\n  \"total\": 23142.6,\n  \"items\": [\n    {\n      \"description\": \"Carry Bags 2kg Roll\",\n      \"hsn\": \"3923\",\n      \"qty\": 3,\n      \"rate\": 330.0,\n      \"amount\": 990.0\n    },\n    {\n      \"description\": \"Corrugated Boxes x 100\",\n      \"hsn\": \"4819\",\n      \"qty\": 12,\n      \"rate\": 1635.0,\n      \"amount\": 19620.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "GP/26-27/297",
+    "invoice_date": "2026-10-21",
+    "vendor_name": "GANESH PACKAGING CO",
+    "vendor_gstin": "33AAGFG9034L1ZB",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 20610.0,
+    "cgst": 0.0,
+    "sgst": 0.0,
+    "igst": 2532.6,
+    "total": 23142.6,
+    "items": [
+      {
+        "description": "Carry Bags 2kg Roll",
+        "hsn": "3923",
+        "qty": 3.0,
+        "rate": 330.0,
+        "amount": 990.0
+      },
+      {
+        "description": "Corrugated Boxes x 100",
+        "hsn": "4819",
+        "qty": 12.0,
+        "rate": 1635.0,
+        "amount": 19620.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 22.0,
+    "transcribe": 21.2
+  }
+}

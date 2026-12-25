@@ -1,0 +1,45 @@
+{
+  "doc_id": "inv_028",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "```json\n{\n  \"invoice_no\": \"LW/26-27/692\",\n  \"invoice_date\": \"2026-11-17\",\n  \"vendor_name\": \"LAKSHMI WHOLESALE MART\",\n  \"vendor_gstin\": \"29BLWPL7710C2Z1\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 21053.0,\n  \"cgst\": 830.52,\n  \"sgst\": 830.53,\n  \"igst\": 0,\n  \"total\": 22714.05,\n  \"items\": [\n    {\n      \"description\": \"Glucose Biscuits Carton\",\n      \"hsn\": \"1905\",\n      \"qty\": 8,\n      \"rate\": 585.0,\n      \"amount\": 4680.0\n    },\n    {\n      \"description\": \"Toor Dal 10kg\",\n      \"hsn\": \"0713\",\n      \"qty\": 4,\n      \"rate\": 1332.0,\n      \"amount\": 5328.0\n    },\n    {\n      \"description\": \"Sugar 50kg\",\n      \"hsn\": \"1701\",\n      \"qty\": 5,\n      \"rate\": 2209.0,\n      \"amount\": 11045.0\n    }\n  ]\n}\n```",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "LW/26-27/692",
+    "invoice_date": "2026-11-17",
+    "vendor_name": "LAKSHMI WHOLESALE MART",
+    "vendor_gstin": "29BLWPL7710C2Z1",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 21053.0,
+    "cgst": 830.52,
+    "sgst": 830.53,
+    "igst": 0.0,
+    "total": 22714.05,
+    "items": [
+      {
+        "description": "Glucose Biscuits Carton",
+        "hsn": "1905",
+        "qty": 8.0,
+        "rate": 585.0,
+        "amount": 4680.0
+      },
+      {
+        "description": "Toor Dal 10kg",
+        "hsn": "0713",
+        "qty": 4.0,
+        "rate": 1332.0,
+        "amount": 5328.0
+      },
+      {
+        "description": "Sugar 50kg",
+        "hsn": "1701",
+        "qty": 5.0,
+        "rate": 2209.0,
+        "amount": 11045.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 26.06,
+    "transcribe": 23.2
+  }
+}

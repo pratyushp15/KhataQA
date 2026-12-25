@@ -1,0 +1,45 @@
+{
+  "doc_id": "inv_010",
+  "model": "bharatgenai/Patram1.5-7B (4bit)",
+  "raw_extract": "{\n  \"invoice_no\": \"ST/26-27/681\",\n  \"invoice_date\": \"2026-12-01\",\n  \"vendor_name\": \"SHARMA TRADERS\",\n  \"vendor_gstin\": \"29AFKPS4821Q2Z4\",\n  \"buyer_name\": \"Annapurna Kirana Store, Bengaluru\",\n  \"taxable_value\": 29720.0,\n  \"cgst\": 1207.1,\n  \"sgst\": 1207.1,\n  \"igst\": 0,\n  \"total\": 32134.2,\n  \"items\": [\n    {\n      \"description\": \"Sona Masoori Rice 25kg\",\n      \"hsn\": \"1006\",\n      \"qty\": 10,\n      \"rate\": 1194.0,\n      \"amount\": 11940.0\n    },\n    {\n      \"description\": \"Sugar 50kg\",\n      \"hsn\": \"1701\",\n      \"qty\": 5,\n      \"rate\": 2128.0,\n      \"amount\": 10640.0\n    },\n    {\n      \"description\": \"Glucose Biscuits Carton\",\n      \"hsn\": \"1905\",\n      \"qty\": 12,\n      \"rate\": 595.0,\n      \"amount\": 7140.0\n    }\n  ]\n}",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "ST/26-27/681",
+    "invoice_date": "2026-12-01",
+    "vendor_name": "SHARMA TRADERS",
+    "vendor_gstin": "29AFKPS4821Q2Z4",
+    "buyer_name": "Annapurna Kirana Store, Bengaluru",
+    "taxable_value": 29720.0,
+    "cgst": 1207.1,
+    "sgst": 1207.1,
+    "igst": 0.0,
+    "total": 32134.2,
+    "items": [
+      {
+        "description": "Sona Masoori Rice 25kg",
+        "hsn": "1006",
+        "qty": 10.0,
+        "rate": 1194.0,
+        "amount": 11940.0
+      },
+      {
+        "description": "Sugar 50kg",
+        "hsn": "1701",
+        "qty": 5.0,
+        "rate": 2128.0,
+        "amount": 10640.0
+      },
+      {
+        "description": "Glucose Biscuits Carton",
+        "hsn": "1905",
+        "qty": 12.0,
+        "rate": 595.0,
+        "amount": 7140.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 25.91,
+    "transcribe": 24.45
+  }
+}
