@@ -49,10 +49,14 @@ For free-form questions set `GROQ_API_KEY` (or `LLM_BASE_URL` and `LLM_MODEL` fo
 
 ## Reading pages with Patram 1.5 (GPU)
 
-Patram's outputs for every page are cached in `data/patram_outputs/`, so the evaluation reruns on any laptop. To regenerate them you need about 20 GB of GPU memory. `notebooks/run_patram_kaggle.ipynb` runs on Kaggle's free 2 × T4 GPUs:
+Patram's outputs for every page are cached in `data/patram_outputs/`, so the evaluation reruns on any laptop. Full precision needs about 20 GB of GPU memory. Two notebooks are provided:
+
+- `notebooks/run_patram_colab.ipynb`: free Google Colab T4, loads Patram in 4-bit (`--quant 4bit`).
+- `notebooks/run_patram_kaggle.ipynb`: Kaggle's free 2 × T4 GPUs, full precision split across both cards.
 
 ```bash
-python -m khataqa.read_patram --backend hf            # Transformers
+python -m khataqa.read_patram --backend hf            # Transformers, full precision
+python -m khataqa.read_patram --backend hf --quant 4bit   # fits a 16 GB GPU
 python -m khataqa.read_patram --backend vllm --url http://localhost:8000   # a running vLLM server
 ```
 
