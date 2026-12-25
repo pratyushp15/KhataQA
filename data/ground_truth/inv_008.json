@@ -1,0 +1,43 @@
+{
+  "doc_id": "inv_008",
+  "invoice_no": "ST/26-27/370",
+  "invoice_date": "2026-12-21",
+  "vendor_name": "Sharma Traders",
+  "vendor_city": "Bengaluru",
+  "vendor_gstin": "29AFKPS4821Q2Z4",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 32799.0,
+  "cgst": 819.98,
+  "sgst": 819.97,
+  "igst": 0.0,
+  "total": 34438.95,
+  "items": [
+    {
+      "description": "Sona Masoori Rice 25kg",
+      "hsn": "1006",
+      "qty": 9,
+      "rate": 1165.0,
+      "amount": 10485.0,
+      "gst_rate": 5
+    },
+    {
+      "description": "Assam Tea 1kg",
+      "hsn": "0902",
+      "qty": 1,
+      "rate": 468.0,
+      "amount": 468.0,
+      "gst_rate": 5
+    },
+    {
+      "description": "Sugar 50kg",
+      "hsn": "1701",
+      "qty": 11,
+      "rate": 1986.0,
+      "amount": 21846.0,
+      "gst_rate": 5
+    }
+  ],
+  "degradation": "low_res",
+  "occluded_fields": [],
+  "template": 0
+}

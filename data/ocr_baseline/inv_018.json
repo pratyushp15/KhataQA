@@ -1,0 +1,30 @@
+{
+  "doc_id": "inv_018",
+  "model": "tesseract+regex",
+  "raw_extract": "KAVERI OILS AND FOODS\n\nMandya, India\nGSTIN: 29AAKFK1209D1Z2\n\nTAX INVOICE\n\nInvoice No: KO/26-27/416 Date: 11/12/2026\nBill To: Annapurna Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nS.No Description HSN Qty Rate Amount (Rs)\n1 Groundnut Oil SL 1508 6 1,011.00 6,066.00\nTaxable Value 6,066.00\nCGST 151.65\nSGST 151.65\n\nGrand Total (Rs) 6,369.30\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Kaveri Oils and Foods\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "KO/26-27/416",
+    "invoice_date": "2026-12-11",
+    "vendor_name": "Kaveri Oils And Foods",
+    "vendor_gstin": "29AAKFK1209D1Z2",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 6066.0,
+    "cgst": 151.65,
+    "sgst": 151.65,
+    "igst": 0.0,
+    "total": 6369.3,
+    "items": [
+      {
+        "description": "Groundnut Oil SL",
+        "hsn": "1508",
+        "qty": 6.0,
+        "rate": 1011.0,
+        "amount": 6066.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.54
+  }
+}

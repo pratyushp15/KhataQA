@@ -1,0 +1,35 @@
+{
+  "doc_id": "inv_009",
+  "invoice_no": "GP/26-27/358",
+  "invoice_date": "2026-10-01",
+  "vendor_name": "Ganesh Packaging Co",
+  "vendor_city": "Chennai",
+  "vendor_gstin": "33AAGFG9034L1ZB",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 20378.0,
+  "cgst": 0.0,
+  "sgst": 0.0,
+  "igst": 2445.36,
+  "total": 22823.36,
+  "items": [
+    {
+      "description": "Corrugated Boxes x 100",
+      "hsn": "4819",
+      "qty": 11,
+      "rate": 1534.0,
+      "amount": 16874.0,
+      "gst_rate": 12
+    },
+    {
+      "description": "Printer Paper A4 Ream",
+      "hsn": "4802",
+      "qty": 12,
+      "rate": 292.0,
+      "amount": 3504.0,
+      "gst_rate": 12
+    }
+  ],
+  "degradation": "phone_photo",
+  "occluded_fields": [],
+  "template": 0
+}

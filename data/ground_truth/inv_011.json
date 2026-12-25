@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv_011",
+  "invoice_no": "GP/26-27/788",
+  "invoice_date": "2026-10-18",
+  "vendor_name": "Ganesh Packaging Co",
+  "vendor_city": "Chennai",
+  "vendor_gstin": "33AAGFG9034L1ZB",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 358.0,
+  "cgst": 0.0,
+  "sgst": 0.0,
+  "igst": 64.44,
+  "total": 422.44,
+  "items": [
+    {
+      "description": "Carry Bags 2kg Roll",
+      "hsn": "3923",
+      "qty": 1,
+      "rate": 358.0,
+      "amount": 358.0,
+      "gst_rate": 18
+    }
+  ],
+  "degradation": "rotated",
+  "occluded_fields": [],
+  "template": 0
+}

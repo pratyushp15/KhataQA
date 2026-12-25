@@ -1,0 +1,37 @@
+{
+  "doc_id": "inv_008",
+  "model": "tesseract+regex",
+  "raw_extract": "SHARMA TRADERS\n\nBengaluru, India\nGSTIN: 29AFKPS4821Q2Z4\n\nTAX INVOICE\n\nInvoice No: ST/26-27/370 Date: 21/12/2026\nBill To: Annapurna Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nS.No Description HSN Qty Rate Amount (Rs)\n\n1 Sona Masoori Rice 25kg 1006 9 1,165.00 10,485.00\n\n2 Assam Tea lkg 0902 1 468.00 468.00\n\n3 Sugar S0kg 1701 ll 1,986.00 21,846.00\nTaxable Value 32,799.00\nCGST 819.98\nSGST 819.97\n\nGrand Total (Rs) 34,438.95\n\nGoods once sold will not be taken back. Subject to local jurisdiction,\n\nFor Sharma Traders\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "ST/26-27/370",
+    "invoice_date": "2026-12-21",
+    "vendor_name": "Sharma Traders",
+    "vendor_gstin": "29AFKPS4821Q2Z4",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 32799.0,
+    "cgst": 819.98,
+    "sgst": 819.97,
+    "igst": 0.0,
+    "total": 34438.95,
+    "items": [
+      {
+        "description": "Sona Masoori Rice 25kg",
+        "hsn": "1006",
+        "qty": 9.0,
+        "rate": 1165.0,
+        "amount": 10485.0
+      },
+      {
+        "description": "Assam Tea lkg",
+        "hsn": "0902",
+        "qty": 1.0,
+        "rate": 468.0,
+        "amount": 468.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.58
+  }
+}

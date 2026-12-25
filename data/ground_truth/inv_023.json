@@ -1,0 +1,35 @@
+{
+  "doc_id": "inv_023",
+  "invoice_no": "DA/26-27/287",
+  "invoice_date": "2026-11-30",
+  "vendor_name": "Deccan Agro Supplies",
+  "vendor_city": "Hyderabad",
+  "vendor_gstin": "36AADCD5523M1ZH",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 15029.0,
+  "cgst": 0.0,
+  "sgst": 0.0,
+  "igst": 751.45,
+  "total": 15780.45,
+  "items": [
+    {
+      "description": "Toor Dal 10kg",
+      "hsn": "0713",
+      "qty": 7,
+      "rate": 1535.0,
+      "amount": 10745.0,
+      "gst_rate": 5
+    },
+    {
+      "description": "Sona Masoori Rice 25kg",
+      "hsn": "1006",
+      "qty": 3,
+      "rate": 1428.0,
+      "amount": 4284.0,
+      "gst_rate": 5
+    }
+  ],
+  "degradation": "low_res",
+  "occluded_fields": [],
+  "template": 2
+}

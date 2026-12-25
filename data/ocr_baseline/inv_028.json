@@ -1,0 +1,44 @@
+{
+  "doc_id": "inv_028",
+  "model": "tesseract+regex",
+  "raw_extract": "LAKSHMI WHOLESALE MART\n\nMysuru, India\nGSTIN: 29BLWPL7710C2Z1\n\nTAX INVOICE\n\nBill No. LW/26-27/692 Dated 17-11-2026\nBuyer: Annapurna Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nItem HSN/SAC Qty Rate Amount\nGlucose Biscuits Carton 1905 8 585.00 4,680.00\nToor Dal 10kg 0713 4 1,332.00 5,328.00\nSugar S0kg 1701 5 2,209.00 11,045.00\nTotal Before Tax 21,053.00\nCentral Tax 830.52\nState Tax 830.53\n\nTotal Amount Payable\nRs 22,714.05\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Lakshmi Wholesale Mart\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "LW/26-27/692",
+    "invoice_date": "2026-11-17",
+    "vendor_name": "Lakshmi Wholesale Mart",
+    "vendor_gstin": "29BLWPL7710C2Z1",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 21053.0,
+    "cgst": 830.52,
+    "sgst": 830.53,
+    "igst": 0.0,
+    "total": null,
+    "items": [
+      {
+        "description": "Glucose Biscuits Carton",
+        "hsn": "1905",
+        "qty": 8.0,
+        "rate": 585.0,
+        "amount": 4680.0
+      },
+      {
+        "description": "Toor Dal 10kg",
+        "hsn": "0713",
+        "qty": 4.0,
+        "rate": 1332.0,
+        "amount": 5328.0
+      },
+      {
+        "description": "Sugar S0kg",
+        "hsn": "1701",
+        "qty": 5.0,
+        "rate": 2209.0,
+        "amount": 11045.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.58
+  }
+}

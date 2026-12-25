@@ -1,0 +1,22 @@
+{
+  "doc_id": "inv_019",
+  "model": "tesseract+regex",
+  "raw_extract": "Invoice No: ST/26-27/481\nBill To: Annapurna Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nS.No Description\nSona Masoori Rice 25kg\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "ST/26-27/481",
+    "invoice_date": null,
+    "vendor_name": "Invoice No: St/26-27/481",
+    "vendor_gstin": null,
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": null,
+    "cgst": null,
+    "sgst": null,
+    "igst": 0.0,
+    "total": null,
+    "items": []
+  },
+  "latency_s": {
+    "extract": 0.44
+  }
+}

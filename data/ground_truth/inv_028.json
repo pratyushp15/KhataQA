@@ -1,0 +1,43 @@
+{
+  "doc_id": "inv_028",
+  "invoice_no": "LW/26-27/692",
+  "invoice_date": "2026-11-17",
+  "vendor_name": "Lakshmi Wholesale Mart",
+  "vendor_city": "Mysuru",
+  "vendor_gstin": "29BLWPL7710C2Z1",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 21053.0,
+  "cgst": 830.52,
+  "sgst": 830.53,
+  "igst": 0.0,
+  "total": 22714.05,
+  "items": [
+    {
+      "description": "Glucose Biscuits Carton",
+      "hsn": "1905",
+      "qty": 8,
+      "rate": 585.0,
+      "amount": 4680.0,
+      "gst_rate": 18
+    },
+    {
+      "description": "Toor Dal 10kg",
+      "hsn": "0713",
+      "qty": 4,
+      "rate": 1332.0,
+      "amount": 5328.0,
+      "gst_rate": 5
+    },
+    {
+      "description": "Sugar 50kg",
+      "hsn": "1701",
+      "qty": 5,
+      "rate": 2209.0,
+      "amount": 11045.0,
+      "gst_rate": 5
+    }
+  ],
+  "degradation": "low_res",
+  "occluded_fields": [],
+  "template": 1
+}

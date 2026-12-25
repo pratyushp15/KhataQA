@@ -1,0 +1,37 @@
+{
+  "doc_id": "inv_016",
+  "model": "tesseract+regex",
+  "raw_extract": "TECHKART SYSTEMS\nPune, India\nGSTIN: 27 AATCT8812H3Z6\nTAX INVOICE\nInvoice # T$/26-27/482 Invoice Date 12 Nov 2026\n\nCustomer: Annapurna Kirana Store, Bengaluru\n\nPlace of supply: Karnataka (29)\nS.No Description HSN Qty Rate Amount (Rs)\n1 Laptop 14 inch i5 8471 1 45,118.00 45,118.00\n2 Barcode Scanner 8471 12 2,403.00 28,836.00\nSub Total 73,954.00\nIGST @ 13,311.72\n87,265.72\n\nNet Amount\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor TechKart Systems\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "T",
+    "invoice_date": "2026-11-12",
+    "vendor_name": "Techkart Systems",
+    "vendor_gstin": "27AATCT8812H3Z6",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 73954.0,
+    "cgst": 0.0,
+    "sgst": 0.0,
+    "igst": 13311.72,
+    "total": null,
+    "items": [
+      {
+        "description": "Laptop 14 inch i5",
+        "hsn": "8471",
+        "qty": 1.0,
+        "rate": 45118.0,
+        "amount": 45118.0
+      },
+      {
+        "description": "Barcode Scanner",
+        "hsn": "8471",
+        "qty": 12.0,
+        "rate": 2403.0,
+        "amount": 28836.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.53
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "doc_id": "inv_010",
+  "model": "tesseract+regex",
+  "raw_extract": "SHARMA TRADERS\n\nBengaluru, India\nGSTIN: 29AFKPS4821Q2Z4\n\nTAX INVOICE\n\nInvoice No: ST/26-27/681 Date: 01/12/2026\nBill To: Annapurna Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nS.No Description HSN Qty Rate Amount (Rs)\n\n1 Sona Masoori Rice 25kg 1006 10 1,194.00 11,940.00\n\n2 Sugar 50kg 1701 5 2,128.00 10,640.00\n\n3 Glucose Biscuits Carton 1905 12 595.00 7,140.00\nTaxable Value 29,720.00\nCGST 1,207.10\nSGST 1,207.10\n\nGrand Total (Rs) 32,134.20\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Sharma Traders\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "ST/26-27/681",
+    "invoice_date": "2026-12-01",
+    "vendor_name": "Sharma Traders",
+    "vendor_gstin": "29AFKPS4821Q2Z4",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 29720.0,
+    "cgst": 1207.1,
+    "sgst": 1207.1,
+    "igst": 0.0,
+    "total": 32134.2,
+    "items": [
+      {
+        "description": "Sona Masoori Rice 25kg",
+        "hsn": "1006",
+        "qty": 10.0,
+        "rate": 1194.0,
+        "amount": 11940.0
+      },
+      {
+        "description": "Sugar 50kg",
+        "hsn": "1701",
+        "qty": 5.0,
+        "rate": 2128.0,
+        "amount": 10640.0
+      },
+      {
+        "description": "Glucose Biscuits Carton",
+        "hsn": "1905",
+        "qty": 12.0,
+        "rate": 595.0,
+        "amount": 7140.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.59
+  }
+}

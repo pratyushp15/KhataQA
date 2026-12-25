@@ -1,0 +1,30 @@
+{
+  "doc_id": "inv_037",
+  "model": "tesseract+regex",
+  "raw_extract": "GANESH PACKAGING CO\n\nChennai, India\nGSTIN: 33AAGFG9034L1ZB\n\nTAX INVOICE\n\nInvoice No: GP/26-27/300 Date: 21/12/2026\nBill To: Annapurna Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nS.No Description HSN Qty Rate Amount (Rs)\n1 Printer Paper A4 Ream 4802 7 283.00 1,981.00\nTaxable Value 1,981.00\nIGST 237.72\n\nGrand Total (Rs) 2,218.72\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Ganesh Packaging Co\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "GP/26-27/300",
+    "invoice_date": "2026-12-21",
+    "vendor_name": "Ganesh Packaging Co",
+    "vendor_gstin": "33AAGFG9034L1ZB",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 1981.0,
+    "cgst": 0.0,
+    "sgst": 0.0,
+    "igst": 237.72,
+    "total": 2218.72,
+    "items": [
+      {
+        "description": "Printer Paper A4 Ream",
+        "hsn": "4802",
+        "qty": 7.0,
+        "rate": 283.0,
+        "amount": 1981.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.51
+  }
+}

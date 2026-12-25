@@ -1,0 +1,37 @@
+{
+  "doc_id": "inv_026",
+  "model": "tesseract+regex",
+  "raw_extract": "NIRMAL HOME CARE\n\nBengaluru, India\nGSTIN: 29CNHPN3365K321\n\nTAX INVOICE\n\nBill No. NH/26-27/651 Dated 27-11-2026\n\nBuyer: Annapurna Kirana Store, Bengaluru\n\nPlace of supply: Karnataka (29)\n\nItem HSN/SAC Qty Rate Amount\n\nToothpaste 150g x 24 3306 7 1,884.00 13,188.00\n\nDetergent Powder 1kg x 20 3402 11 1,594.00 17,534.00\nTotal Before Tax 30,722.00\nCentral Tax 2,764.98\nState Tax 2,764.98\n\nTotal Amount Payable\nRs 36,251.96\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Nirmal Home Care\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "NH/26-27/651",
+    "invoice_date": "2026-11-27",
+    "vendor_name": "Nirmal Home Care",
+    "vendor_gstin": null,
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 30722.0,
+    "cgst": 2764.98,
+    "sgst": 2764.98,
+    "igst": 0.0,
+    "total": null,
+    "items": [
+      {
+        "description": "Toothpaste 150g x 24",
+        "hsn": "3306",
+        "qty": 7.0,
+        "rate": 1884.0,
+        "amount": 13188.0
+      },
+      {
+        "description": "Detergent Powder 1kg x 20",
+        "hsn": "3402",
+        "qty": 11.0,
+        "rate": 1594.0,
+        "amount": 17534.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.52
+  }
+}

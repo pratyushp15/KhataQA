@@ -1,0 +1,22 @@
+{
+  "doc_id": "inv_034",
+  "model": "tesseract+regex",
+  "raw_extract": "For Kaveri Oils and Foods\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": null,
+    "invoice_date": null,
+    "vendor_name": "For Kaveri Oils And Foods",
+    "vendor_gstin": null,
+    "buyer_name": null,
+    "taxable_value": null,
+    "cgst": null,
+    "sgst": null,
+    "igst": 0.0,
+    "total": null,
+    "items": []
+  },
+  "latency_s": {
+    "extract": 0.37
+  }
+}

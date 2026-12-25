@@ -1,0 +1,30 @@
+{
+  "doc_id": "inv_004",
+  "model": "tesseract+regex",
+  "raw_extract": "VIJAY FURNITURE WORKS\n\nHubballi, India\nGSTIN: 29BVJPV6643R2ZD\n\nTAX INVOICE\n\nBill No. VF/26-27/691 Dated 09-10-2026\nBuyer: Annapurna Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nItem HSN/SAC Qty Rate Amount\n\nBilling Counter Table 9403 3 6,957.00 20,871.00\nTotal Before Tax 20,871.00\nCentral Tax 1,878.39\nState Tax 1,878.39\nTotal Amount,Ba le\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Vijay Furniture Works\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "VF/26-27/691",
+    "invoice_date": "2026-10-09",
+    "vendor_name": "Vijay Furniture Works",
+    "vendor_gstin": "29BVJPV6643R2ZD",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 20871.0,
+    "cgst": 1878.39,
+    "sgst": 1878.39,
+    "igst": 0.0,
+    "total": null,
+    "items": [
+      {
+        "description": "Billing Counter Table",
+        "hsn": "9403",
+        "qty": 3.0,
+        "rate": 6957.0,
+        "amount": 20871.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.55
+  }
+}

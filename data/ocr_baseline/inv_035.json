@@ -1,0 +1,44 @@
+{
+  "doc_id": "inv_035",
+  "model": "tesseract+regex",
+  "raw_extract": "VIJAY FURNITURE WORKS\n\nHubballi, India\nGSTIN: 29BVJPV6643R2ZD\n\nTAX INVOICE\n\nBill No. VF/26-27/602 Dated 13-12-2026\nBuyer: Annapurna Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nItem HSN/SAC Qty Rate Amount\nPlastic Chair 9401 6 568.00 3,408.00\nSteel Almirah 9403 3 9,264.00 27,792.00\nBilling Counter Table 9403 1 6,596.00 6,596.00\nTotal Before Tax 37,796.00\nCentral Tax 3,401.64\nState Tax 3,401.64\n\nTotal Amount Payable\nRs 44,599.28\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Vijay Furniture Works\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "VF/26-27/602",
+    "invoice_date": "2026-12-13",
+    "vendor_name": "Vijay Furniture Works",
+    "vendor_gstin": "29BVJPV6643R2ZD",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 37796.0,
+    "cgst": 3401.64,
+    "sgst": 3401.64,
+    "igst": 0.0,
+    "total": null,
+    "items": [
+      {
+        "description": "Plastic Chair",
+        "hsn": "9401",
+        "qty": 6.0,
+        "rate": 568.0,
+        "amount": 3408.0
+      },
+      {
+        "description": "Steel Almirah",
+        "hsn": "9403",
+        "qty": 3.0,
+        "rate": 9264.0,
+        "amount": 27792.0
+      },
+      {
+        "description": "Billing Counter Table",
+        "hsn": "9403",
+        "qty": 1.0,
+        "rate": 6596.0,
+        "amount": 6596.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.57
+  }
+}

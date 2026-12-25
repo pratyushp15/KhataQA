@@ -1,0 +1,35 @@
+{
+  "doc_id": "inv_017",
+  "invoice_no": "TS/26-27/226",
+  "invoice_date": "2026-11-26",
+  "vendor_name": "TechKart Systems",
+  "vendor_city": "Pune",
+  "vendor_gstin": "27AATCT8812H3Z6",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 4846.0,
+  "cgst": 0.0,
+  "sgst": 0.0,
+  "igst": 581.52,
+  "total": 5427.52,
+  "items": [
+    {
+      "description": "Printer Paper A4 Ream",
+      "hsn": "4802",
+      "qty": 2,
+      "rate": 260.0,
+      "amount": 520.0,
+      "gst_rate": 12
+    },
+    {
+      "description": "LED Bulb 9W x 10",
+      "hsn": "8539",
+      "qty": 6,
+      "rate": 721.0,
+      "amount": 4326.0,
+      "gst_rate": 12
+    }
+  ],
+  "degradation": "blurred",
+  "occluded_fields": [],
+  "template": 2
+}

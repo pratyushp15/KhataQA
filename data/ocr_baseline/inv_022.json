@@ -1,0 +1,30 @@
+{
+  "doc_id": "inv_022",
+  "model": "tesseract+regex",
+  "raw_extract": "NIRMAL HOME CARE\n\nBengaluru, India\nGSTIN: 29CNHPN3365K3Z1\n\nTAX INVOICE\n\nBill No. NH/26-27/209 Dated 08-11-2026\nBuyer: Annapuma Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nDetergent Powder lkg x 20 3402 1 1,830.00 1,830.00\nTotal Before Tax 1,830.00\nCentral Tax 164.70\nState Tax 164.70\n\nTotal Amount Payable\nRs 2,159.40\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Nirmal Home Care\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "NH/26-27/209",
+    "invoice_date": "2026-11-08",
+    "vendor_name": "Nirmal Home Care",
+    "vendor_gstin": "29CNHPN3365K3Z1",
+    "buyer_name": "Annapuma Kirana Store",
+    "taxable_value": 1830.0,
+    "cgst": 164.7,
+    "sgst": 164.7,
+    "igst": 0.0,
+    "total": null,
+    "items": [
+      {
+        "description": "Detergent Powder lkg x 20",
+        "hsn": "3402",
+        "qty": 1.0,
+        "rate": 1830.0,
+        "amount": 1830.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.56
+  }
+}

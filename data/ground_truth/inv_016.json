@@ -1,0 +1,35 @@
+{
+  "doc_id": "inv_016",
+  "invoice_no": "TS/26-27/482",
+  "invoice_date": "2026-11-12",
+  "vendor_name": "TechKart Systems",
+  "vendor_city": "Pune",
+  "vendor_gstin": "27AATCT8812H3Z6",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 73954.0,
+  "cgst": 0.0,
+  "sgst": 0.0,
+  "igst": 13311.72,
+  "total": 87265.72,
+  "items": [
+    {
+      "description": "Laptop 14 inch i5",
+      "hsn": "8471",
+      "qty": 1,
+      "rate": 45118.0,
+      "amount": 45118.0,
+      "gst_rate": 18
+    },
+    {
+      "description": "Barcode Scanner",
+      "hsn": "8471",
+      "qty": 12,
+      "rate": 2403.0,
+      "amount": 28836.0,
+      "gst_rate": 18
+    }
+  ],
+  "degradation": "rotated",
+  "occluded_fields": [],
+  "template": 2
+}

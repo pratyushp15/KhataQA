@@ -1,0 +1,44 @@
+{
+  "doc_id": "inv_036",
+  "model": "tesseract+regex",
+  "raw_extract": "NIRMAL HOME CARE\n\nBengaluru, India\nGSTIN: 29CNHPN3365K3Z1\n\nTAX INVOICE\n\nBill No. NH/26-27/944 Dated 26-10-2026\n\nBuyer: Annapurna Kirana Store, Bengaluru\n\nPlace of supply: Karnataka (29)\n\nItem HSN/SAC Qty Rate Amount\n\nToothpaste 150g x 24 3306 6 1,721.00 10,326.00\n\nDetergent Powder lkg x 20 3402 11 1,655.00 18,205.00\n\nLED Bulb 9W x 10 8539 12 755.00 9,060.00\nTotal Before Tax 37,591.00\nCentral Tax 3,111.39\nState Tax 3,111.39\n\nTotal Amount Payable\nRs 43,813.78\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Nirmal! Home Care\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "NH/26-27/944",
+    "invoice_date": "2026-10-26",
+    "vendor_name": "Nirmal Home Care",
+    "vendor_gstin": "29CNHPN3365K3Z1",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 37591.0,
+    "cgst": 3111.39,
+    "sgst": 3111.39,
+    "igst": 0.0,
+    "total": null,
+    "items": [
+      {
+        "description": "Toothpaste 150g x 24",
+        "hsn": "3306",
+        "qty": 6.0,
+        "rate": 1721.0,
+        "amount": 10326.0
+      },
+      {
+        "description": "Detergent Powder lkg x 20",
+        "hsn": "3402",
+        "qty": 11.0,
+        "rate": 1655.0,
+        "amount": 18205.0
+      },
+      {
+        "description": "LED Bulb 9W x 10",
+        "hsn": "8539",
+        "qty": 12.0,
+        "rate": 755.0,
+        "amount": 9060.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.53
+  }
+}

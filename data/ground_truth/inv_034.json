@@ -1,0 +1,43 @@
+{
+  "doc_id": "inv_034",
+  "invoice_no": "KO/26-27/192",
+  "invoice_date": "2026-11-16",
+  "vendor_name": "Kaveri Oils and Foods",
+  "vendor_city": "Mandya",
+  "vendor_gstin": "29AAKFK1209D1Z2",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 20247.0,
+  "cgst": 760.98,
+  "sgst": 760.97,
+  "igst": 0.0,
+  "total": 21768.95,
+  "items": [
+    {
+      "description": "Sunflower Oil 15L Tin",
+      "hsn": "1512",
+      "qty": 4,
+      "rate": 2274.0,
+      "amount": 9096.0,
+      "gst_rate": 5
+    },
+    {
+      "description": "Groundnut Oil 5L",
+      "hsn": "1508",
+      "qty": 7,
+      "rate": 1033.0,
+      "amount": 7231.0,
+      "gst_rate": 5
+    },
+    {
+      "description": "Glucose Biscuits Carton",
+      "hsn": "1905",
+      "qty": 7,
+      "rate": 560.0,
+      "amount": 3920.0,
+      "gst_rate": 18
+    }
+  ],
+  "degradation": "phone_photo",
+  "occluded_fields": [],
+  "template": 0
+}

@@ -1,0 +1,58 @@
+{
+  "doc_id": "inv_031",
+  "model": "tesseract+regex",
+  "raw_extract": "LAKSHM! WHOLESALE MART\n\nMysuru, India\nGSTIN: 29BLWPL7710C2Z1\n\nTAX INVOICE\nBill No. LW/26-27/938\n\nBuyer: Annapurna Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nDated 21-12-2026\n\nItem HSN/SAC Qty Rate Amount\nGlucose Biscuits Carton 1905 6 601.00 3,606.00\nAssam Tea 1kg 0902 1 409.00 409.00\nToor Dal 10kg 0713 5 1,263.00 6,315.00\nSugar 50kg 1701 12 2,128.00 25,536.00\nSona Masoori Rice 25kg 1006 4 1,394.00 5,576.00\nTotal Before Tax 41,442.00\nCentral Tax 1,270.44\nState Tax 1,270.44\n\nTotal Amount Payable\nRs 43,982.88\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Lakshmi Wholesale Mart\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "LW/26-27/938",
+    "invoice_date": "2026-12-21",
+    "vendor_name": "Lakshm! Wholesale Mart",
+    "vendor_gstin": "29BLWPL7710C2Z1",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 41442.0,
+    "cgst": 1270.44,
+    "sgst": 1270.44,
+    "igst": 0.0,
+    "total": null,
+    "items": [
+      {
+        "description": "Glucose Biscuits Carton",
+        "hsn": "1905",
+        "qty": 6.0,
+        "rate": 601.0,
+        "amount": 3606.0
+      },
+      {
+        "description": "Assam Tea 1kg",
+        "hsn": "0902",
+        "qty": 1.0,
+        "rate": 409.0,
+        "amount": 409.0
+      },
+      {
+        "description": "Toor Dal 10kg",
+        "hsn": "0713",
+        "qty": 5.0,
+        "rate": 1263.0,
+        "amount": 6315.0
+      },
+      {
+        "description": "Sugar 50kg",
+        "hsn": "1701",
+        "qty": 12.0,
+        "rate": 2128.0,
+        "amount": 25536.0
+      },
+      {
+        "description": "Sona Masoori Rice 25kg",
+        "hsn": "1006",
+        "qty": 4.0,
+        "rate": 1394.0,
+        "amount": 5576.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.74
+  }
+}

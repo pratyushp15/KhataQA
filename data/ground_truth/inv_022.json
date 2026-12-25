@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv_022",
+  "invoice_no": "NH/26-27/209",
+  "invoice_date": "2026-11-08",
+  "vendor_name": "Nirmal Home Care",
+  "vendor_city": "Bengaluru",
+  "vendor_gstin": "29CNHPN3365K3Z1",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 1830.0,
+  "cgst": 164.7,
+  "sgst": 164.7,
+  "igst": 0.0,
+  "total": 2159.4,
+  "items": [
+    {
+      "description": "Detergent Powder 1kg x 20",
+      "hsn": "3402",
+      "qty": 1,
+      "rate": 1830.0,
+      "amount": 1830.0,
+      "gst_rate": 18
+    }
+  ],
+  "degradation": "blurred",
+  "occluded_fields": [],
+  "template": 1
+}

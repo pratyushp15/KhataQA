@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv_018",
+  "invoice_no": "KO/26-27/416",
+  "invoice_date": "2026-12-11",
+  "vendor_name": "Kaveri Oils and Foods",
+  "vendor_city": "Mandya",
+  "vendor_gstin": "29AAKFK1209D1Z2",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 6066.0,
+  "cgst": 151.65,
+  "sgst": 151.65,
+  "igst": 0.0,
+  "total": 6369.3,
+  "items": [
+    {
+      "description": "Groundnut Oil 5L",
+      "hsn": "1508",
+      "qty": 6,
+      "rate": 1011.0,
+      "amount": 6066.0,
+      "gst_rate": 5
+    }
+  ],
+  "degradation": "low_res",
+  "occluded_fields": [],
+  "template": 0
+}

@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv_012",
+  "model": "tesseract+regex",
+  "raw_extract": "SHARMA TRADERS\n\nBengaluru, India\nGSTIN: 29AFKPS4821Q224\n\nTAX INVOICE\n\nInvoice No: ST/26-27/178 Date: 28/10/2026\nBill To: Annapurna Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nS.No Description HSN Qty Rate Amount (Rs)\n\n1 Toor Dal 10kg 0713 8 1,519.00 12,152.00\n\n2 Glucose Biscuits Carton 1905 9 576.00 5,184.00\n\n3 Sugar 50kg 1701 2 2,228.00 4,456.00\n\n4 Assam Tea lkg 0902 1 421.00 421.00\nTaxable Value 22,213.00\nCGST 892.28\nSGST 892.29\n\nGrand Total (Rs) 23,997.57\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Sharma Traders\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "ST/26-27/178",
+    "invoice_date": "2026-10-28",
+    "vendor_name": "Sharma Traders",
+    "vendor_gstin": null,
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 22213.0,
+    "cgst": 892.28,
+    "sgst": 892.29,
+    "igst": 0.0,
+    "total": 23997.57,
+    "items": [
+      {
+        "description": "Toor Dal 10kg",
+        "hsn": "0713",
+        "qty": 8.0,
+        "rate": 1519.0,
+        "amount": 12152.0
+      },
+      {
+        "description": "Glucose Biscuits Carton",
+        "hsn": "1905",
+        "qty": 9.0,
+        "rate": 576.0,
+        "amount": 5184.0
+      },
+      {
+        "description": "Sugar 50kg",
+        "hsn": "1701",
+        "qty": 2.0,
+        "rate": 2228.0,
+        "amount": 4456.0
+      },
+      {
+        "description": "Assam Tea lkg",
+        "hsn": "0902",
+        "qty": 1.0,
+        "rate": 421.0,
+        "amount": 421.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.68
+  }
+}

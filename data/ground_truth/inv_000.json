@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv_000",
+  "invoice_no": "NH/26-27/394",
+  "invoice_date": "2026-12-14",
+  "vendor_name": "Nirmal Home Care",
+  "vendor_city": "Bengaluru",
+  "vendor_gstin": "29CNHPN3365K3Z1",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 30602.0,
+  "cgst": 2614.86,
+  "sgst": 2614.86,
+  "igst": 0.0,
+  "total": 35831.72,
+  "items": [
+    {
+      "description": "Floor Cleaner 5L",
+      "hsn": "3808",
+      "qty": 12,
+      "rate": 568.0,
+      "amount": 6816.0,
+      "gst_rate": 18
+    },
+    {
+      "description": "Toothpaste 150g x 24",
+      "hsn": "3306",
+      "qty": 2,
+      "rate": 1930.0,
+      "amount": 3860.0,
+      "gst_rate": 18
+    },
+    {
+      "description": "Detergent Powder 1kg x 20",
+      "hsn": "3402",
+      "qty": 9,
+      "rate": 1698.0,
+      "amount": 15282.0,
+      "gst_rate": 18
+    },
+    {
+      "description": "LED Bulb 9W x 10",
+      "hsn": "8539",
+      "qty": 6,
+      "rate": 774.0,
+      "amount": 4644.0,
+      "gst_rate": 12
+    }
+  ],
+  "degradation": "clean",
+  "occluded_fields": [],
+  "template": 1
+}

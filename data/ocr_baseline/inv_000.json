@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv_000",
+  "model": "tesseract+regex",
+  "raw_extract": "NIRMAL HOME CARE\n\nBengaluru, India\nGSTIN: 29CNHPN3365K3Z1\n\nTAX INVOICE\n\nBill No. NH/26-27/394 Dated 14-12-2026\nBuyer: Annapurna Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nItem HSN/SAC Qty Rate Amount\nFloor Cleaner 5L 3808 12 568.00 6,816.00\nToothpaste 150g x 24 3306 2 1,930.00 3,860.00\nDetergent Powder 1kg x 20 3402 9 1,698.00 15,282.00\nLED Bulb 9W x 10 8539 6 774.00 4,644.00\nTotal Before Tax 30,602.00\nCentral Tax 2,614.86\nState Tax 2,614.86\n\nTotal Amount Payable\nRs 35,831.72\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Nirmal Home Care\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "NH/26-27/394",
+    "invoice_date": "2026-12-14",
+    "vendor_name": "Nirmal Home Care",
+    "vendor_gstin": "29CNHPN3365K3Z1",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 30602.0,
+    "cgst": 2614.86,
+    "sgst": 2614.86,
+    "igst": 0.0,
+    "total": null,
+    "items": [
+      {
+        "description": "Floor Cleaner 5L",
+        "hsn": "3808",
+        "qty": 12.0,
+        "rate": 568.0,
+        "amount": 6816.0
+      },
+      {
+        "description": "Toothpaste 150g x 24",
+        "hsn": "3306",
+        "qty": 2.0,
+        "rate": 1930.0,
+        "amount": 3860.0
+      },
+      {
+        "description": "Detergent Powder 1kg x 20",
+        "hsn": "3402",
+        "qty": 9.0,
+        "rate": 1698.0,
+        "amount": 15282.0
+      },
+      {
+        "description": "LED Bulb 9W x 10",
+        "hsn": "8539",
+        "qty": 6.0,
+        "rate": 774.0,
+        "amount": 4644.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.61
+  }
+}

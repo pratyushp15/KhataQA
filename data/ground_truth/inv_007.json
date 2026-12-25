@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv_007",
+  "invoice_no": "ST/26-27/236",
+  "invoice_date": "2026-12-05",
+  "vendor_name": "Sharma Traders",
+  "vendor_city": "Bengaluru",
+  "vendor_gstin": "29AFKPS4821Q2Z4",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 52781.0,
+  "cgst": 1780.7,
+  "sgst": 1780.7,
+  "igst": 0.0,
+  "total": 56342.4,
+  "items": [
+    {
+      "description": "Glucose Biscuits Carton",
+      "hsn": "1905",
+      "qty": 11,
+      "rate": 645.0,
+      "amount": 7095.0,
+      "gst_rate": 18
+    },
+    {
+      "description": "Sugar 50kg",
+      "hsn": "1701",
+      "qty": 12,
+      "rate": 2139.0,
+      "amount": 25668.0,
+      "gst_rate": 5
+    },
+    {
+      "description": "Toor Dal 10kg",
+      "hsn": "0713",
+      "qty": 12,
+      "rate": 1475.0,
+      "amount": 17700.0,
+      "gst_rate": 5
+    },
+    {
+      "description": "Sona Masoori Rice 25kg",
+      "hsn": "1006",
+      "qty": 2,
+      "rate": 1159.0,
+      "amount": 2318.0,
+      "gst_rate": 5
+    }
+  ],
+  "degradation": "blurred",
+  "occluded_fields": [],
+  "template": 0
+}

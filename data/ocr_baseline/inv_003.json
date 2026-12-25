@@ -1,0 +1,37 @@
+{
+  "doc_id": "inv_003",
+  "model": "tesseract+regex",
+  "raw_extract": "VIJAY FURNITURE WORKS\n\nHubballi, India\nGSTIN: 29BVJPV6643R2ZD\n\nTAX INVOICE\n\nBill No. VF/26-27/780 Dated 16-12-2026\nBuyer: Annapurna Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nItem HSN/SAC Qty Rate Amount\n\nBilling Counter Table 9403 1 7,912.00 7,912.00\n\nPlastic Chair 9401 5 601.00 3,005.00\nTotal Before Tax 10,917.00\nCentral Tax 982.53\nState Tax 982.53\n\nTotal Amount Payable\nRs 12,882.06\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Vijay Fumiture Works\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "VF/26-27/780",
+    "invoice_date": "2026-12-16",
+    "vendor_name": "Vijay Furniture Works",
+    "vendor_gstin": "29BVJPV6643R2ZD",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 10917.0,
+    "cgst": 982.53,
+    "sgst": 982.53,
+    "igst": 0.0,
+    "total": null,
+    "items": [
+      {
+        "description": "Billing Counter Table",
+        "hsn": "9403",
+        "qty": 1.0,
+        "rate": 7912.0,
+        "amount": 7912.0
+      },
+      {
+        "description": "Plastic Chair",
+        "hsn": "9401",
+        "qty": 5.0,
+        "rate": 601.0,
+        "amount": 3005.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.68
+  }
+}

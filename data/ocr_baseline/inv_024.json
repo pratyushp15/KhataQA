@@ -1,0 +1,37 @@
+{
+  "doc_id": "inv_024",
+  "model": "tesseract+regex",
+  "raw_extract": "TECHKART SYSTEMS\n\nPune, India\nGSTIN: 27AATCT8812H3Z6\n\nTAX INVOICE\n\nInvoice # TS/26-27/263 Invoice Date 02 Oct 2026\n\nCustomer: Annapurna Kirana Store, Bengaluru\n\nPlace of supply: Karnataka (29)\nS.No Description HSN Qty Rate Amount (Rs)\n2 46,608.00 93,216.00\n\n1 __ Laptop 14 inch i5 8471\n\n2 LED Bulb 9W x 10 8539 10 663.00 6,630.00\n\n3 Barcode Scanner 8471 4 2,413.00 9,652.00\nSub Total 1,09,498.00\nIGST @ 19,311.84\n\nNet Amount 1,28,809.84\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "TS/26-27/263",
+    "invoice_date": "2026-10-02",
+    "vendor_name": "Techkart Systems",
+    "vendor_gstin": "27AATCT8812H3Z6",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 109498.0,
+    "cgst": 0.0,
+    "sgst": 0.0,
+    "igst": 19311.84,
+    "total": 128809.84,
+    "items": [
+      {
+        "description": "LED Bulb 9W x 10",
+        "hsn": "8539",
+        "qty": 10.0,
+        "rate": 663.0,
+        "amount": 6630.0
+      },
+      {
+        "description": "Barcode Scanner",
+        "hsn": "8471",
+        "qty": 4.0,
+        "rate": 2413.0,
+        "amount": 9652.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.55
+  }
+}

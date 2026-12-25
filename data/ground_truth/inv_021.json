@@ -1,0 +1,43 @@
+{
+  "doc_id": "inv_021",
+  "invoice_no": "VF/26-27/424",
+  "invoice_date": "2026-10-09",
+  "vendor_name": "Vijay Furniture Works",
+  "vendor_city": "Hubballi",
+  "vendor_gstin": "29BVJPV6643R2ZD",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 55737.0,
+  "cgst": 5016.33,
+  "sgst": 5016.33,
+  "igst": 0.0,
+  "total": 65769.66,
+  "items": [
+    {
+      "description": "Plastic Chair",
+      "hsn": "9401",
+      "qty": 6,
+      "rate": 683.0,
+      "amount": 4098.0,
+      "gst_rate": 18
+    },
+    {
+      "description": "Billing Counter Table",
+      "hsn": "9403",
+      "qty": 3,
+      "rate": 6478.0,
+      "amount": 19434.0,
+      "gst_rate": 18
+    },
+    {
+      "description": "Steel Almirah",
+      "hsn": "9403",
+      "qty": 3,
+      "rate": 10735.0,
+      "amount": 32205.0,
+      "gst_rate": 18
+    }
+  ],
+  "degradation": "rotated",
+  "occluded_fields": [],
+  "template": 1
+}

@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv_019",
+  "invoice_no": "ST/26-27/481",
+  "invoice_date": "2026-11-25",
+  "vendor_name": "Sharma Traders",
+  "vendor_city": "Bengaluru",
+  "vendor_gstin": "29AFKPS4821Q2Z4",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 15504.0,
+  "cgst": 387.6,
+  "sgst": 387.6,
+  "igst": 0.0,
+  "total": 16279.2,
+  "items": [
+    {
+      "description": "Sona Masoori Rice 25kg",
+      "hsn": "1006",
+      "qty": 12,
+      "rate": 1292.0,
+      "amount": 15504.0,
+      "gst_rate": 5
+    }
+  ],
+  "degradation": "phone_photo",
+  "occluded_fields": [],
+  "template": 0
+}

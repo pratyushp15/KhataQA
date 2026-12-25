@@ -1,0 +1,29 @@
+{
+  "doc_id": "inv_004",
+  "invoice_no": "VF/26-27/691",
+  "invoice_date": "2026-10-09",
+  "vendor_name": "Vijay Furniture Works",
+  "vendor_city": "Hubballi",
+  "vendor_gstin": "29BVJPV6643R2ZD",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 20871.0,
+  "cgst": 1878.39,
+  "sgst": 1878.39,
+  "igst": 0.0,
+  "total": 24627.78,
+  "items": [
+    {
+      "description": "Billing Counter Table",
+      "hsn": "9403",
+      "qty": 3,
+      "rate": 6957.0,
+      "amount": 20871.0,
+      "gst_rate": 18
+    }
+  ],
+  "degradation": "smudged_total",
+  "occluded_fields": [
+    "total"
+  ],
+  "template": 1
+}

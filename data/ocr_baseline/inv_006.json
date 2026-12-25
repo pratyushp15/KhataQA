@@ -1,0 +1,37 @@
+{
+  "doc_id": "inv_006",
+  "model": "tesseract+regex",
+  "raw_extract": "KAVERI OILS AND FOODS\n\nMandya, India\nGSTIN: 29AAKFK12090122\n\nTAX INVOICE\n\nInvoice No: KO/26-27/144 Date: 16/12/2026\n\nBill To: Annapurna Kirana Store, Bengaluru\n\nPlace of supply: Karnataka (29)\n\nS.No Description HSN Qty Rate Amount (Rs)\n\n1 Groundnut Oil 5L 1508 3 928.00 2,784.00\n\n2 Glucose Biscuits Carton 1905 10 656.00 6,560.00\nTaxable Value 9,344.00\nCGST 660.00\nSGST 660.00\n\nGrand Total (Rs) 10,664.00\n\nGoods once sald will not be taken back. Subject to local jurisdiction.\n\nFor Kaveri Oils and Foods\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "KO/26-27/144",
+    "invoice_date": "2026-12-16",
+    "vendor_name": "Kaveri Oils And Foods",
+    "vendor_gstin": null,
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 9344.0,
+    "cgst": 660.0,
+    "sgst": 660.0,
+    "igst": 0.0,
+    "total": 10664.0,
+    "items": [
+      {
+        "description": "Groundnut Oil 5L",
+        "hsn": "1508",
+        "qty": 3.0,
+        "rate": 928.0,
+        "amount": 2784.0
+      },
+      {
+        "description": "Glucose Biscuits Carton",
+        "hsn": "1905",
+        "qty": 10.0,
+        "rate": 656.0,
+        "amount": 6560.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.54
+  }
+}

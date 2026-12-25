@@ -1,0 +1,27 @@
+{
+  "doc_id": "inv_038",
+  "invoice_no": "GP/26-27/630",
+  "invoice_date": "2026-11-30",
+  "vendor_name": "Ganesh Packaging Co",
+  "vendor_city": "Chennai",
+  "vendor_gstin": "33AAGFG9034L1ZB",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 972.0,
+  "cgst": 0.0,
+  "sgst": 0.0,
+  "igst": 116.64,
+  "total": 1088.64,
+  "items": [
+    {
+      "description": "Printer Paper A4 Ream",
+      "hsn": "4802",
+      "qty": 4,
+      "rate": 243.0,
+      "amount": 972.0,
+      "gst_rate": 12
+    }
+  ],
+  "degradation": "low_res",
+  "occluded_fields": [],
+  "template": 0
+}

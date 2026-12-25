@@ -1,0 +1,58 @@
+{
+  "doc_id": "inv_033",
+  "model": "tesseract+regex",
+  "raw_extract": "TECHKART SYSTEMS\n\nPune, India\nGSTIN: 27AATCT8812H3Z6\n\nTAX INVOICE\n\nInvoice # TS/26-27/118 Invoice Date 20 Nov 2026\nCustomer: Annapuma Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nS.No Description HSN Qty Rate Amount (Rs)\n\n1 Laptop 14 inch iS 8471 3 44,712.00 1,34,136.00\n\n2 Printer Paper A4 Ream 4802 5 287.00 1,435.00\n\n3 Thermal Receipt Printer 8443 2 7,725.00 15,450.00\n\n4 Barcode Scanner 8471 5 2,696.00 13,480.00\n\n5 LED Bulb 9W x 10 8539 6 720.00 4,320.00\nSub Total 1,68,821.00\nIGST @ 30,042.48\nNet Amount 1,98,863.48\n\nGoods once sold will not be taken back. Subject to local jurisdiction,\n\nFor TechKart Systems\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "TS/26-27/118",
+    "invoice_date": "2026-11-20",
+    "vendor_name": "Techkart Systems",
+    "vendor_gstin": "27AATCT8812H3Z6",
+    "buyer_name": "Annapuma Kirana Store",
+    "taxable_value": 168821.0,
+    "cgst": 0.0,
+    "sgst": 0.0,
+    "igst": 30042.48,
+    "total": 198863.48,
+    "items": [
+      {
+        "description": "Laptop 14 inch iS",
+        "hsn": "8471",
+        "qty": 3.0,
+        "rate": 44712.0,
+        "amount": 134136.0
+      },
+      {
+        "description": "Printer Paper A4 Ream",
+        "hsn": "4802",
+        "qty": 5.0,
+        "rate": 287.0,
+        "amount": 1435.0
+      },
+      {
+        "description": "Thermal Receipt Printer",
+        "hsn": "8443",
+        "qty": 2.0,
+        "rate": 7725.0,
+        "amount": 15450.0
+      },
+      {
+        "description": "Barcode Scanner",
+        "hsn": "8471",
+        "qty": 5.0,
+        "rate": 2696.0,
+        "amount": 13480.0
+      },
+      {
+        "description": "LED Bulb 9W x 10",
+        "hsn": "8539",
+        "qty": 6.0,
+        "rate": 720.0,
+        "amount": 4320.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.64
+  }
+}

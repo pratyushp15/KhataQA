@@ -1,0 +1,30 @@
+{
+  "doc_id": "inv_015",
+  "model": "tesseract+regex",
+  "raw_extract": "KAVERI OILS AND FOODS\n\nMandya, India\nGSTIN: 29AAKFK1209D1Z2\n\nTAX INVOICE\n\nInvoice No: KO/26-27/857 Date: 20/11/2026\nBill To: Annapurna Kirana Store, Bengaluru\nPlace of supply: Karnataka (29)\n\nS.No Description HSN Qty Rate Amount (Rs)\n1 Sunflower Oil 15L Tin 1512 12 1,855.00 22,260.00\nTaxable Value 22,260.00\nCGST 556.50\nSGST 6.\n\nGrand Total (Rs'\n\nGoods once sold will not be taken back. Subject to local jurisdiction.\n\nFor Kaveri Oils and Foods\n\nAuthorised Signatory\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": "KO/26-27/857",
+    "invoice_date": "2026-11-20",
+    "vendor_name": "Kaveri Oils And Foods",
+    "vendor_gstin": "29AAKFK1209D1Z2",
+    "buyer_name": "Annapurna Kirana Store",
+    "taxable_value": 22260.0,
+    "cgst": 556.5,
+    "sgst": null,
+    "igst": 0.0,
+    "total": null,
+    "items": [
+      {
+        "description": "Sunflower Oil 15L Tin",
+        "hsn": "1512",
+        "qty": 12.0,
+        "rate": 1855.0,
+        "amount": 22260.0
+      }
+    ]
+  },
+  "latency_s": {
+    "extract": 0.49
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "doc_id": "inv_029",
+  "model": "tesseract+regex",
+  "raw_extract": "Dated 25-10-2026\n\nKirana Store, Bengaluru\nx (29)\n\n1,302.00 5,208.00\n1512 4 2,142.00 8,568.00\n1,479.00 2,958.00\n\nTotal Before Tax 16,734.00\nCentral Tax 418.35\nState Tax 418.35\nTotal Amount Payable\nRs 17,570.70\n\nwill not be taken back. Subject to local jurisdiction.\n",
+  "parsed_ok": true,
+  "record": {
+    "invoice_no": null,
+    "invoice_date": "2026-10-25",
+    "vendor_name": "Dated 25-10-2026",
+    "vendor_gstin": null,
+    "buyer_name": null,
+    "taxable_value": 16734.0,
+    "cgst": 418.35,
+    "sgst": 418.35,
+    "igst": 0.0,
+    "total": null,
+    "items": []
+  },
+  "latency_s": {
+    "extract": 0.51
+  }
+}

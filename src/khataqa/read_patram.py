@@ -1,0 +1,139 @@
+"""Read every invoice image with Patram 1.5 and cache the results.
+
+Needs a GPU with about 20 GB free (or two 16 GB cards with device_map=auto,
+e.g. Kaggle's 2 x T4). The model repo is gated: accept its terms on Hugging
+Face first and set HF_TOKEN.
+
+Two backends:
+  hf    load the model with Transformers in this process (default)
+  vllm  call a running `vllm serve bharatgenai/Patram1.5-7B` server
+
+Outputs per page, in data/patram_outputs/:
+  <doc_id>.json  raw replies, parsed fields, latency
+  <doc_id>.md    full Markdown transcription (used for text search)
+
+Run:  python -m khataqa.read_patram --backend hf
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import io
+import os
+import time
+from pathlib import Path
+
+from PIL import Image
+
+from .common import INVOICES, PATRAM_OUT, extract_json_block, normalise_record, write_json
+
+MODEL_ID = os.environ.get("PATRAM_MODEL_ID", "bharatgenai/Patram1.5-7B")
+
+EXTRACT_PROMPT = """You are reading an Indian GST tax invoice.
+Return ONLY a JSON object with exactly these keys:
+invoice_no, invoice_date (YYYY-MM-DD), vendor_name, vendor_gstin, buyer_name,
+taxable_value, cgst, sgst, igst, total,
+items (a list of objects with description, hsn, qty, rate, amount).
+Write amounts as plain numbers without commas or currency symbols.
+Use 0 for a tax that is not charged on the invoice.
+If a value is not printed, is covered, or you cannot read it with confidence,
+write null for it. Do not guess."""
+
+TRANSCRIBE_PROMPT = "Transcribe this document page to Markdown. Keep tables as Markdown tables."
+
+
+class HFBackend:
+    def __init__(self, max_new_tokens: int = 1024):
+        import torch
+        from transformers import AutoModelForImageTextToText, AutoProcessor
+
+        token = os.environ.get("HF_TOKEN")
+        self.torch = torch
+        self.processor = AutoProcessor.from_pretrained(MODEL_ID, trust_remote_code=True, token=token)
+        self.model = AutoModelForImageTextToText.from_pretrained(
+            MODEL_ID, trust_remote_code=True, token=token, torch_dtype=torch.bfloat16, device_map="auto"
+        ).eval()
+        self.max_new_tokens = max_new_tokens
+
+    def ask(self, image: Image.Image, prompt: str) -> str:
+        messages = [{"role": "user", "content": [{"type": "image", "image": image},
+                                                 {"type": "text", "text": prompt}]}]
+        inputs = self.processor.apply_chat_template(
+            messages, add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors="pt"
+        )
+        inputs = {k: (v.to(self.model.device) if hasattr(v, "to") else v) for k, v in inputs.items()}
+        with self.torch.inference_mode():
+            out = self.model.generate(**inputs, max_new_tokens=self.max_new_tokens, do_sample=False)
+        prompt_len = inputs["input_ids"].shape[-1]
+        return self.processor.decode(out[0][prompt_len:], skip_special_tokens=True).strip()
+
+
+class VLLMBackend:
+    def __init__(self, url: str, max_new_tokens: int = 1024):
+        import requests
+
+        self.requests = requests
+        self.url = url.rstrip("/") + "/v1/chat/completions"
+        self.max_new_tokens = max_new_tokens
+
+    def ask(self, image: Image.Image, prompt: str) -> str:
+        buf = io.BytesIO()
+        image.save(buf, format="PNG")
+        b64 = base64.b64encode(buf.getvalue()).decode()
+        body = {
+            "model": MODEL_ID,
+            "temperature": 0,
+            "max_tokens": self.max_new_tokens,
+            "messages": [{"role": "user", "content": [
+                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}},
+                {"type": "text", "text": prompt},
+            ]}],
+        }
+        r = self.requests.post(self.url, json=body, timeout=300)
+        r.raise_for_status()
+        return r.json()["choices"][0]["message"]["content"].strip()
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--backend", choices=["hf", "vllm"], default="hf")
+    ap.add_argument("--url", default="http://localhost:8000")
+    ap.add_argument("--images", default=str(INVOICES), help="folder of page images")
+    ap.add_argument("--out", default=str(PATRAM_OUT))
+    ap.add_argument("--limit", type=int, default=0, help="read only the first N pages (smoke test)")
+    ap.add_argument("--skip-existing", action="store_true")
+    args = ap.parse_args()
+
+    backend = HFBackend() if args.backend == "hf" else VLLMBackend(args.url)
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    pages = sorted(p for p in Path(args.images).iterdir() if p.suffix.lower() in {".png", ".jpg", ".jpeg"})
+    if args.limit:
+        pages = pages[: args.limit]
+
+    for page in pages:
+        doc_id = page.stem
+        if args.skip_existing and (out_dir / f"{doc_id}.json").exists():
+            continue
+        image = Image.open(page).convert("RGB")
+        t0 = time.perf_counter()
+        raw_fields = backend.ask(image, EXTRACT_PROMPT)
+        t1 = time.perf_counter()
+        markdown = backend.ask(image, TRANSCRIBE_PROMPT)
+        t2 = time.perf_counter()
+        parsed = extract_json_block(raw_fields)
+        record = normalise_record(parsed) if parsed else None
+        write_json(out_dir / f"{doc_id}.json", {
+            "doc_id": doc_id,
+            "model": MODEL_ID,
+            "raw_extract": raw_fields,
+            "parsed_ok": parsed is not None,
+            "record": record,
+            "latency_s": {"extract": round(t1 - t0, 2), "transcribe": round(t2 - t1, 2)},
+        })
+        (out_dir / f"{doc_id}.md").write_text(markdown, encoding="utf-8")
+        print(f"{doc_id}: parsed={parsed is not None} extract={t1 - t0:.1f}s transcribe={t2 - t1:.1f}s")
+
+
+if __name__ == "__main__":
+    main()

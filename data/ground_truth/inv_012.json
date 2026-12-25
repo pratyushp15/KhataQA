@@ -1,0 +1,51 @@
+{
+  "doc_id": "inv_012",
+  "invoice_no": "ST/26-27/178",
+  "invoice_date": "2026-10-28",
+  "vendor_name": "Sharma Traders",
+  "vendor_city": "Bengaluru",
+  "vendor_gstin": "29AFKPS4821Q2Z4",
+  "buyer_name": "Annapurna Kirana Store",
+  "taxable_value": 22213.0,
+  "cgst": 892.28,
+  "sgst": 892.29,
+  "igst": 0.0,
+  "total": 23997.57,
+  "items": [
+    {
+      "description": "Toor Dal 10kg",
+      "hsn": "0713",
+      "qty": 8,
+      "rate": 1519.0,
+      "amount": 12152.0,
+      "gst_rate": 5
+    },
+    {
+      "description": "Glucose Biscuits Carton",
+      "hsn": "1905",
+      "qty": 9,
+      "rate": 576.0,
+      "amount": 5184.0,
+      "gst_rate": 18
+    },
+    {
+      "description": "Sugar 50kg",
+      "hsn": "1701",
+      "qty": 2,
+      "rate": 2228.0,
+      "amount": 4456.0,
+      "gst_rate": 5
+    },
+    {
+      "description": "Assam Tea 1kg",
+      "hsn": "0902",
+      "qty": 1,
+      "rate": 421.0,
+      "amount": 421.0,
+      "gst_rate": 5
+    }
+  ],
+  "degradation": "blurred",
+  "occluded_fields": [],
+  "template": 0
+}
