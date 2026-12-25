@@ -53,7 +53,9 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><title>KhataQA</title
 input{width:70%;padding:10px;font-size:16px}button,select{padding:10px;font-size:16px}
 #ans{margin:20px 0;padding:14px;background:#f4f6f8;border-radius:8px;white-space:pre-wrap}
 .thumbs img{width:200px;margin:6px;border:1px solid #ccc}.ex{color:#555;cursor:pointer;text-decoration:underline}</style></head>
-<body><h1>KhataQA</h1><p>Ask questions across a shop's GST invoices, read by Patram 1.5.</p>
+<body><h1>KhataQA</h1><p>Ask questions across 40 synthetic GST invoices, read by BharatGen's Patram 1.5.
+Answers cite their invoices, and the system refuses when a value can't be trusted (invoice VF/26-27/691 has a stained total).
+<a href="https://github.com/pratyushp15/KhataQA" target="_blank">Code and evaluation</a></p>
 <p><select id="src"><option value="patram">Patram 1.5</option><option value="ocr">OCR baseline</option></select>
 <input id="q" placeholder="How much GST did we pay to Sharma Traders in November 2026?"><button onclick="go()">Ask</button></p>
 <p>Try: __EXAMPLES__</p><div id="ans"></div><div class="thumbs" id="th"></div>
@@ -66,8 +68,11 @@ document.getElementById('th').innerHTML=(j.result.cited_docs||[]).slice(0,6).map
 document.querySelectorAll('.ex').forEach(e=>e.onclick=()=>{document.getElementById('q').value=e.textContent;go();});
 </script></body></html>"""
 
-EXAMPLES = ["Which vendors charged IGST?", "Which invoices include Steel Almirah?",
-            "What was the total taxable amount spent on HSN code 8471?"]
+EXAMPLES = ["How much GST did we pay to Sharma Traders in December 2026?",
+            "Which invoices include Steel Almirah?",
+            "What was the total taxable amount spent on HSN code 8471?",
+            "What is the grand total of invoice VF/26-27/691?",
+            "Which vendors charged IGST?"]
 
 
 @app.get("/", response_class=HTMLResponse)
