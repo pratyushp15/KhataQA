@@ -42,6 +42,29 @@ write null for it. Do not guess."""
 TRANSCRIBE_PROMPT = "Transcribe this document page to Markdown. Keep tables as Markdown tables."
 
 
+VISION_HINTS = ("vision", "visual", "vit", "projector", "pool", "adapter", "connector", "mm_", "image")
+FALLBACK_SKIP = ["vision_tower", "projector", "pooling", "connector", "adapter"]
+
+
+def vision_module_names(token):
+    """Find the image-side modules by building an empty copy of the model (no weights loaded)."""
+    try:
+        from accelerate import init_empty_weights
+        from transformers import AutoConfig, AutoModelForImageTextToText
+
+        config = AutoConfig.from_pretrained(MODEL_ID, trust_remote_code=True, token=token)
+        with init_empty_weights():
+            skeleton = AutoModelForImageTextToText.from_config(config, trust_remote_code=True)
+        names = [n for n, _ in skeleton.named_modules()
+                 if n and any(h in n.split(".")[-1].lower() for h in VISION_HINTS)]
+        top = [n for n in names if not any(n != o and n.startswith(o + ".") for o in names)]
+        del skeleton
+        return top or FALLBACK_SKIP
+    except Exception as e:  # noqa: BLE001
+        print("Could not inspect the model, using default names:", e)
+        return FALLBACK_SKIP
+
+
 class HFBackend:
     """quant: none (full precision, needs ~20 GB GPU), 8bit (~9 GB), 4bit (~6 GB, fits a free Colab T4)."""
 
@@ -54,14 +77,20 @@ class HFBackend:
         # T4 and older GPUs have no fast bfloat16, so fall back to float16 there
         bf16_ok = torch.cuda.is_available() and torch.cuda.get_device_capability()[0] >= 8  # Ampere or newer
         self.dtype = torch.bfloat16 if bf16_ok else torch.float16
-        kwargs = dict(trust_remote_code=True, token=token, torch_dtype=self.dtype, device_map="auto")
+        kwargs = dict(trust_remote_code=True, token=token, dtype=self.dtype, device_map="auto")
         if quant in {"4bit", "8bit"}:
             from transformers import BitsAndBytesConfig
 
+            # Quantize only the language model. The vision tower, projector and pooling layers stay in
+            # float16: the model code casts image patches to the vision weights' dtype, which becomes
+            # uint8 under bitsandbytes and breaks LayerNorm.
+            skip = vision_module_names(token) + ["lm_head"]
+            print("Keeping in float16:", skip)
             kwargs["quantization_config"] = (
                 BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-                                   bnb_4bit_compute_dtype=self.dtype, bnb_4bit_use_double_quant=True)
-                if quant == "4bit" else BitsAndBytesConfig(load_in_8bit=True)
+                                   bnb_4bit_compute_dtype=self.dtype, bnb_4bit_use_double_quant=True,
+                                   llm_int8_skip_modules=skip)
+                if quant == "4bit" else BitsAndBytesConfig(load_in_8bit=True, llm_int8_skip_modules=skip)
             )
         self.processor = AutoProcessor.from_pretrained(MODEL_ID, trust_remote_code=True, token=token)
         self.model = AutoModelForImageTextToText.from_pretrained(MODEL_ID, **kwargs).eval()
