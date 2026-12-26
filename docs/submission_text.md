@@ -11,4 +11,6 @@ Small shops keep stacks of scanned and photographed GST invoices from many suppl
 
 **Write-up:** docs/writeup.pdf in the repository (2 pages)
 
+**Demo link:** https://huggingface.co/spaces/Pratyush15HF/KhataQA
+
 **Video:** (your video link)

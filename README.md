@@ -2,6 +2,8 @@
 
 **Patram Innovision Hackathon by BharatGen, Track 2: Read, then retrieve**
 
+**Live demo:** https://huggingface.co/spaces/Pratyush15HF/KhataQA
+
 A small shop owner has a pile of scanned and photographed GST invoices from different suppliers, each with its own layout. KhataQA reads every page with **Patram 1.5**, stores the fields and the text, and answers plain questions across all the invoices, such as *"How much GST did we pay to Sharma Traders in November?"*, citing the invoices it used. When a value can't be read or fails an arithmetic check, it says so instead of guessing.
 
 ## How it works
