@@ -18,6 +18,16 @@ sys.path.insert(0, os.path.join(CODE, "src"))
 
 import gradio as gr  # noqa: E402
 
+try:  # On ZeroGPU hardware, Hugging Face requires at least one @spaces.GPU function to exist.
+    import spaces
+
+    @spaces.GPU
+    def _zerogpu_placeholder():
+        """Never called: the demo answers from saved Patram outputs on the CPU."""
+        return None
+except ImportError:  # CPU basic hardware: nothing needed
+    pass
+
 from khataqa.agent import KhataAgent  # noqa: E402
 from khataqa.common import INVOICES  # noqa: E402
 
